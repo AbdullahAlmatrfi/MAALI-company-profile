@@ -105,7 +105,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @media(max-width:600px){.stats{grid-template-columns:1fr}}
 </style>
 <section id="stats"><div class="wrap stats">
-  <div class="stat"><b data-n="14">14</b><span>مهندسًا ومختصًا</span></div>
+  <div class="stat"><b data-n="31">31</b><span>عضوًا في الفريق</span></div>
   <div class="stat"><b data-n="10">10</b><span>خدمات هندسية</span></div>
   <div class="stat"><b data-n="4">4</b><span>شهادات من هيئة العقار</span></div>
 </div></section>
@@ -181,23 +181,42 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 
 <style>
 #sec-team{padding:100px 0}
-.boss{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#3a2a0e,#241a0b);border:1px solid var(--line);border-radius:24px;padding:24px 28px;margin:30px 0 20px}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none;background:var(--gold);color:#1a1206}
-.boss small{color:var(--mute);display:block}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.mem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 14px;text-align:center;transition:transform .3s,border-color .3s}
-.mem:hover{transform:translateY(-5px);border-color:var(--gold)}
-.mem .av{margin:0 auto 10px;width:50px;height:50px;font-size:18px;background:rgba(212,169,60,.16);color:var(--gold2)}
-.mem b{display:block;font-weight:500}
-.mem span{color:var(--mute);font-size:14px}
-@media(max-width:900px){.team{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.team{grid-template-columns:1fr 1fr}}
+.tier{display:flex;align-items:center;gap:14px;margin:56px 0 24px;color:var(--gold2);font-weight:700;font-size:19px}
+.tier::after{content:"";flex:1;height:1px;background:var(--line)}
+.tier small{color:var(--mute);font-weight:400;font-size:14px}
+.org{display:flex;flex-direction:column;align-items:center}
+.org .row{display:grid;gap:18px;width:100%}
+.org .r5{grid-template-columns:repeat(5,1fr);position:relative;padding-top:34px}
+.org .r5::before{content:"";position:absolute;top:0;right:10%;left:10%;height:1px;background:var(--line)}
+.org .r5 .mem::before{content:"";position:absolute;top:-34px;right:50%;width:1px;height:34px;background:var(--line)}
+.org .stem{width:1px;height:30px;background:var(--gold);opacity:.6}
+.org .top{width:min(250px,56%)}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.mem{position:relative;display:block}
+.ph{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#1a130a;border:1px solid var(--line);transition:border-color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92) sepia(.28);transition:filter .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(17,12,7,.78));opacity:.9;pointer-events:none}
+.ph.mono{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3a2a0e,#1a130a)}
+.ph.mono span{font-size:clamp(54px,7vw,92px);font-weight:800;color:rgba(212,169,60,.8);line-height:1}
+.mem:hover .ph{border-color:var(--gold);transform:translateY(-6px)}
+.mem:hover .ph img{filter:grayscale(0) contrast(1.02) brightness(1) sepia(0);transform:scale(1.06)}
+.mem h4{font-size:18px;font-weight:700;margin-top:12px;line-height:1.4}
+.mem p{color:var(--mute);font-size:14.5px}
+.mem.big h4{font-size:21px}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px;list-style:none}
+.names li{color:var(--mute);font-size:15.5px;padding:7px 0;border-bottom:1px solid rgba(212,169,60,.1);transition:color .25s,padding .25s}
+.names li:hover{color:var(--gold2);padding-right:8px}
+@media(max-width:900px){.team{grid-template-columns:repeat(3,1fr)}.names{grid-template-columns:repeat(3,1fr)}.org .r5{grid-template-columns:repeat(3,1fr)}.org .r5::before,.org .r5 .mem::before{display:none}.org .r5{padding-top:0}}
+@media(max-width:600px){.team,.org .r5{grid-template-columns:1fr 1fr;gap:20px 12px}.names{grid-template-columns:1fr 1fr}}
 </style>
 <section id="sec-team"><div class="wrap">
-  <div class="eyebrow">فريقنا</div><h2>مهندسون بتخصصات متكاملة</h2>
-  <p class="lead">أربعة عشر مختصًا في العمارة والإنشاء والكهرباء والميكانيكا والمساحة والسلامة.</p>
-  <div class="boss"><div class="av">أ</div><div><b style="font-size:21px">أحمد صالح سراج الدين</b><small>المدير التنفيذي</small></div></div>
-  <div class="team" id="team"></div>
+  <div class="eyebrow">فريقنا</div><h2>الناس خلف كل مشروع</h2>
+  <p class="lead">واحد وثلاثون عضوًا، مرتبون كما في الهيكل التنظيمي: من القيادة إلى الأقسام الهندسية إلى بقية الفريق.</p>
+  <div class="tier">القيادة <small>الهيكل التنظيمي</small></div>
+  <div class="org"><div class="top" id="o-top"></div><div class="stem"></div><div class="row r5" id="o-row"></div></div>
+  <div id="groups"></div>
+  <div class="tier">وبقية الفريق <small>الإدارة والدعم والأقسام الفنية</small></div>
+  <ul class="names" id="names"></ul>
 </div></section>
 
 <style>
@@ -258,9 +277,20 @@ textarea{min-height:120px;resize:vertical}
 <script>
 (function(){
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var team=[["مصطفى الأهواني","مدني"],["أحمد سراج الدين","مدني"],["أيمن الجهني","مدني"],["عبدالحميد الميهي","مدني"],["براء الفاسي","نقل ومرور"],["حاتم خيري","مدني"],["سبأ لبني","معماري"],["محمد حجازي","معماري وتصميم داخلي"],["لؤي دبلول","معماري"],["وليد الغامدي","كهرباء"],["معتز الشريف","كهرباء"],["عصام العبادي","ميكانيكا"],["أحمد مسلم","مساحة"],["حمزة الشخاترة","أمن وسلامة"]];
-var t=document.getElementById('team');
-team.forEach(function(m){var d=document.createElement('div');d.className='mem';var a=document.createElement('div');a.className='av';a.textContent=m[0].charAt(0);var b=document.createElement('b');b.textContent=m[0];var s=document.createElement('span');s.textContent=m[1];d.append(a,b,s);t.appendChild(d)});
+function card(p,big){var d=document.createElement('article');d.className='mem'+(big?' big':'');
+  var ph=document.createElement('div');ph.className='ph';
+  var im=document.createElement('img');im.src='img/team/'+(p[0]||'placeholder')+'.jpg';im.alt=p[1];im.loading='lazy';ph.appendChild(im)
+  var h=document.createElement('h4');h.textContent=p[1];var q=document.createElement('p');q.textContent=p[2];d.append(ph,h,q);return d}
+document.getElementById('o-top').appendChild(card([null,'أحمد صالح سراج الدين','المدير التنفيذي'],true));
+[[null,'محمود لبني','نائب المدير التنفيذي'],['hatem','م. حاتم خيري','المدير العام'],[null,'جمال ولي','نائب المدير العام'],['abdulhamid','م. عبدالحميد الميهي','مدير المشاريع'],[null,'أمير علاء الدين','الإدارة المالية']].forEach(function(p){document.getElementById('o-row').appendChild(card(p))});
+var groups=[
+["الهندسة المعمارية والتصميم",[["louay","م. لؤي دبلول","مهندس معماري"],["saba","م. سبأ لبني","مهندس معماري"],["hijazi","م. محمد حجازي","مهندس معماري وتصميم داخلي"]]],
+["الهندسة المدنية والإنشائية",[["mostafa","د. مصطفى الأهواني","دكتور ومهندس مدني"],["ahmed","م. أحمد سراج الدين","مهندس مدني"],["ayman","م. أيمن الجهني","مهندس مدني"],["baraa","د. براء الفاسي","دكتور ومهندس مدني، نقل ومرور"]]],
+["الكهرباء والميكانيكا",[["moataz","م. معتز الشريف","مهندس كهرباء"],["waleed","م. وليد الغامدي","مهندس كهرباء"],["essam","م. عصام العبادي","مهندس ميكانيكا"]]],
+["المساحة والسلامة",[["muslim","م. أحمد مسلم","مهندس مساحة"],["hamza","م. حمزة الشخاتره","مهندس أمن وسلامة"]]]];
+var gw=document.getElementById('groups');
+groups.forEach(function(g){var h=document.createElement('div');h.className='tier';h.textContent=g[0];var gr=document.createElement('div');gr.className='team';g[1].forEach(function(p){gr.appendChild(card(p))});gw.append(h,gr)});
+["محمود أبو جبل","راجين الصبحي","جواد السريحي","أنمار آل مغربي","عبدالرحمن حمو","آية العميري","مؤيد عقيلي","علوي الحداد","محمد خليل","حسن المحضار","حسن مشرعي","عقيل باعلوي","عماد سعيد"].forEach(function(n){var li=document.createElement('li');li.textContent=n;document.getElementById('names').appendChild(li)});
 
 document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open')});
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='هذه نسخة معاينة: النموذج ما يرسل شيئًا بعد. نربطه عند النشر.'});
@@ -359,7 +389,7 @@ if(hasGS&&!calm){
       gsap.from(sp.words,{y:50,opacity:0,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}});
     });
   }
-  gsap.utils.toArray('.eyebrow,.lead,.stat,.path,.boss,.mem,.box').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
+  gsap.utils.toArray('.eyebrow,.lead,.stat,.path,.mem,.box,.tier,.names li').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 
   var cards=gsap.utils.toArray('.sc');
   cards.forEach(function(c,i){if(i===cards.length-1)return;
