@@ -130,29 +130,44 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </div></section>
 
 <style>
-#sec-services{padding:90px 0 40px}
-.stack{margin-top:40px}
-.sc{position:sticky;top:104px;margin-bottom:26px;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;min-height:340px;transform-origin:50% 0}
-.sc .t{padding:40px}
-.sc .n{font-size:15px;color:var(--gold);font-weight:700;letter-spacing:1px}
-.sc h3{font-size:clamp(26px,3vw,38px);margin:6px 0 18px}
+#sec-services{position:relative;height:100vh;min-height:640px;padding:96px 0 28px;overflow:hidden}
+#sec-services .wrap{height:100%;display:flex;flex-direction:column}
+.shead h2{font-size:clamp(26px,3.6vw,46px);margin:2px 0 8px}
+.shead .lead{margin:0}
+.sgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.05fr;gap:46px;margin-top:22px;align-items:center}
+.slist{list-style:none;position:relative;padding-right:22px}
+.pbar{position:absolute;right:0;top:6px;bottom:6px;width:2px;background:var(--line)}
+.pbar i{display:block;width:100%;height:100%;background:var(--gold);transform-origin:50% 0;transform:scaleY(0)}
+.sv{display:grid;grid-template-columns:44px 1fr;align-items:start;padding:12px 0;border-bottom:1px solid rgba(212,169,60,.12);opacity:.36;cursor:pointer;transition:opacity .45s}
+.sv.on{opacity:1}
+.sv .n{color:var(--gold);font-weight:700;font-size:15px;letter-spacing:1px;padding-top:14px}
+.sv h3{font-size:clamp(24px,2.9vw,40px);line-height:1.25;font-weight:700}
+.cp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.cp>div{overflow:hidden}
+.sv.on .cp{grid-template-rows:1fr}
+.cp .chips{padding-top:12px;padding-bottom:4px}
+.sv .vm{display:none}
+.sview{position:relative;height:min(62vh,520px);border-radius:28px;overflow:hidden;border:1px solid rgba(212,169,60,.3);background:#120d07;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.sview .vi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:clip-path,transform}
+.sview::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(212,169,60,.07) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(212,169,60,.07) 0 1px,transparent 1px 48px);mix-blend-mode:overlay}
+.sview::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(10,7,4,.55))}
+.sv-br{position:absolute;z-index:6;width:26px;height:26px;border:2px solid var(--gold2);pointer-events:none}
+.sv-br.a{top:16px;right:16px;border-left:0;border-bottom:0}.sv-br.b{top:16px;left:16px;border-right:0;border-bottom:0}.sv-br.c{bottom:16px;right:16px;border-left:0;border-top:0}.sv-br.d{bottom:16px;left:16px;border-right:0;border-top:0}
+.scn{position:absolute;z-index:7;left:22px;bottom:20px;display:flex;align-items:baseline;gap:8px;direction:ltr;color:var(--cream);font-weight:700}
+.scn .cn{display:inline-block;overflow:hidden;height:1.2em;font-size:34px;line-height:1.2}
+.scn .cn b{display:block;color:var(--gold2)}
+.scn span{color:var(--mute);font-size:15px}
+.scan{position:absolute;z-index:6;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:0;pointer-events:none}
+@media(max-width:900px){#sec-services{height:auto;min-height:0;padding:80px 0 30px;overflow:visible}.sgrid{display:block}.sview{display:none}.slist{padding-right:0}.pbar{display:none}.sv{opacity:1;display:block;padding:22px 0}.sv .n{display:block;padding:0 0 4px}.cp{grid-template-rows:1fr}.sv .vm{display:block;width:100%;height:210px;object-fit:cover;border-radius:20px;margin-top:14px;border:1px solid var(--line)}}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1px solid var(--line);background:rgba(212,169,60,.08);border-radius:999px;padding:6px 16px;font-size:15px}
-.sc .im{position:relative;min-height:260px}
-.sc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sc .im.big{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2a0e,#1a130a)}
-.sc .im.big span{font-size:150px;font-weight:800;color:rgba(212,169,60,.22);line-height:1}
-@media(max-width:760px){.sc{grid-template-columns:1fr;top:90px}.sc .im{min-height:180px;order:-1}.sc .t{padding:26px}}
 </style>
 <section id="sec-services"><div class="wrap">
-  <div class="eyebrow">خدماتنا</div><h2>حلول هندسية متكاملة، من الفكرة إلى التسليم</h2>
-  <p class="lead">تصميم وتراخيص وإشراف وتشغيل، بفريق واحد ومسؤولية واحدة.</p>
-  <div class="stack">
-    <article class="sc"><div class="t"><div class="n">01</div><h3>التصميم</h3><div class="chips"><span class="chip">التصميم المعماري</span><span class="chip">التصميم الإنشائي</span><span class="chip">التصميم الداخلي</span></div></div><div class="im"><img loading="lazy" src="img/villa.jpg" alt="تصميم معماري"></div></article>
-    <article class="sc"><div class="t"><div class="n">02</div><h3>الإشراف وإدارة المشاريع</h3><div class="chips"><span class="chip">الإشراف على التنفيذ</span><span class="chip">إدارة المشاريع</span></div></div><div class="im"><img loading="lazy" src="img/structure.jpg" alt="إشراف على التنفيذ"></div></article>
-    <article class="sc"><div class="t"><div class="n">03</div><h3>التراخيص</h3><div class="chips"><span class="chip">استخراج الرخص</span></div></div><div class="im"><img loading="lazy" src="img/permit.jpg" alt="استخراج الرخص"></div></article>
-    <article class="sc"><div class="t"><div class="n">04</div><h3>الدراسات</h3><div class="chips"><span class="chip">الدراسات الهيدرولوجية</span><span class="chip">الدراسات المرورية</span></div></div><div class="im"><img loading="lazy" src="img/studies.jpg" alt="الدراسات المرورية والهيدرولوجية"></div></article>
-    <article class="sc"><div class="t"><div class="n">05</div><h3>السلامة والصيانة</h3><div class="chips"><span class="chip">الأمن والسلامة</span><span class="chip">التشغيل والصيانة</span></div></div><div class="im"><img loading="lazy" src="img/safety.jpg" alt="السلامة"></div></article>
+  <div class="shead"><div class="eyebrow">خدماتنا</div><h2>حلول هندسية متكاملة، من الفكرة إلى التسليم</h2>
+  <p class="lead">تصميم وتراخيص وإشراف وتشغيل، بفريق واحد ومسؤولية واحدة.</p></div>
+  <div class="sgrid">
+    <ol class="slist"><div class="pbar"><i></i></div><li class="sv" data-i="0"><span class="n">01</span><div class="bd"><h3>التصميم</h3><div class="cp"><div><div class="chips"><span class=chip>التصميم المعماري</span><span class=chip>التصميم الإنشائي</span><span class=chip>التصميم الداخلي</span></div></div></div><img class="vm" loading="lazy" src="img/villa.jpg" alt="تصميم معماري"></div></li><li class="sv" data-i="1"><span class="n">02</span><div class="bd"><h3>الإشراف وإدارة المشاريع</h3><div class="cp"><div><div class="chips"><span class=chip>الإشراف على التنفيذ</span><span class=chip>إدارة المشاريع</span></div></div></div><img class="vm" loading="lazy" src="img/structure.jpg" alt="إشراف على التنفيذ"></div></li><li class="sv" data-i="2"><span class="n">03</span><div class="bd"><h3>التراخيص</h3><div class="cp"><div><div class="chips"><span class=chip>استخراج الرخص</span></div></div></div><img class="vm" loading="lazy" src="img/permit.jpg" alt="استخراج الرخص"></div></li><li class="sv" data-i="3"><span class="n">04</span><div class="bd"><h3>الدراسات</h3><div class="cp"><div><div class="chips"><span class=chip>الدراسات الهيدرولوجية</span><span class=chip>الدراسات المرورية</span></div></div></div><img class="vm" loading="lazy" src="img/studies.jpg" alt="الدراسات"></div></li><li class="sv" data-i="4"><span class="n">05</span><div class="bd"><h3>السلامة والصيانة</h3><div class="cp"><div><div class="chips"><span class=chip>الأمن والسلامة</span><span class=chip>التشغيل والصيانة</span></div></div></div><img class="vm" loading="lazy" src="img/safety.jpg" alt="السلامة والصيانة"></div></li></ol>
+    <div class="sview" aria-hidden="true"><img class="vi" src="img/villa.jpg" alt="تصميم معماري"><img class="vi" src="img/structure.jpg" alt="إشراف على التنفيذ"><img class="vi" src="img/permit.jpg" alt="استخراج الرخص"><img class="vi" src="img/studies.jpg" alt="الدراسات"><img class="vi" src="img/safety.jpg" alt="السلامة والصيانة"><span class="sv-br a"></span><span class="sv-br b"></span><span class="sv-br c"></span><span class="sv-br d"></span><i class="scan"></i><div class="scn"><span class="cn"><b>01</b></span><span>/ 05</span></div></div>
   </div>
 </div></section>
 
@@ -422,9 +437,6 @@ if(hasGS&&!calm){
   }
   gsap.utils.toArray('.eyebrow,.lead,.stat,.path,.mem,.box,.tier,.names li').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 
-  var cards=gsap.utils.toArray('.sc');
-  cards.forEach(function(c,i){if(i===cards.length-1)return;
-    gsap.to(c,{scale:.93,opacity:.55,ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 75%',end:'top 130px',scrub:true}})});
 
   var trk=document.getElementById('track'),dist=function(){return Math.max(0,trk.offsetWidth-window.innerWidth)};
   gsap.to(trk,{x:function(){return dist()},ease:'none',scrollTrigger:{trigger:'#sec-works',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
@@ -478,6 +490,27 @@ if(hasGS&&!calm){
     })});
   }
   if(!calm){gsap.from('.cta .pill,.dlw,.cinfo p',{y:36,opacity:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#sec-contact',start:'top 70%',once:true}})}
+})();
+
+/* services: pinned scene that swaps image + title with scroll (GSAP ScrollTrigger) */
+(function(){
+  var sec=document.getElementById('sec-services');
+  if(!sec||calm||!matchMedia('(min-width:901px)').matches||!window.gsap||!window.ScrollTrigger)return;
+  var items=[].slice.call(sec.querySelectorAll('.sv')),imgs=[].slice.call(sec.querySelectorAll('.vi')),cn=sec.querySelector('.cn b'),bar=sec.querySelector('.pbar i'),scan=sec.querySelector('.scan'),cur=-1,n=items.length;
+  gsap.set(imgs,{clipPath:'inset(0 0 100% 0)'});
+  function show(i){
+    if(i===cur)return;var prev=cur;cur=i;
+    items.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    imgs.forEach(function(im,k){im.style.zIndex=k===i?3:(k===prev?2:1)});
+    gsap.fromTo(imgs[i],{clipPath:'inset(0 0 100% 0)',scale:1.2},{clipPath:'inset(0 0 0% 0)',scale:1,duration:1.05,ease:'power4.out',overwrite:true});
+    if(prev>=0)gsap.to(imgs[prev],{scale:1.06,duration:1,ease:'power2.out',delay:.1});
+    gsap.fromTo(scan,{top:'0%',opacity:1},{top:'100%',opacity:0,duration:.9,ease:'power2.inOut'});
+    gsap.fromTo(cn,{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.55,ease:'power3.out'});cn.textContent='0'+(i+1);
+    gsap.fromTo(items[i].querySelectorAll('.chip'),{y:14,opacity:0},{y:0,opacity:1,stagger:.07,duration:.5,delay:.2,ease:'power3.out'});
+  }
+  var st=ScrollTrigger.create({trigger:sec,start:'top top',end:'+=420%',pin:true,onUpdate:function(self){show(Math.min(n-1,Math.floor(self.progress*n)));gsap.set(bar,{scaleY:self.progress})}});
+  show(0);ScrollTrigger.sort();ScrollTrigger.refresh();
+  items.forEach(function(el,i){el.addEventListener('click',function(){var y=st.start+((i+.5)/n)*(st.end-st.start);if(lenis)lenis.scrollTo(y,{duration:1.3});else window.scrollTo({top:y,behavior:'smooth'})})});
 })();
 })();
 </script>
