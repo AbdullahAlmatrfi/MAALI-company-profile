@@ -261,15 +261,20 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .pill.alt{margin-top:0;padding:16px 32px;background:transparent;color:var(--gold2);border:1px solid var(--gold);font-size:clamp(16px,2vw,20px);gap:12px}
 .pill.alt i{width:32px;height:32px;font-size:17px}
 .pill.alt:hover{background:rgba(212,169,60,.12);box-shadow:none}
-.dlh{margin-top:46px;color:var(--mute);font-size:15px}
-.dls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:780px;margin:14px auto 0}
-.dl{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--cream);text-decoration:none;text-align:right;transition:transform .35s,border-color .3s,background .3s}
-.dl:hover{transform:translateY(-4px);border-color:var(--gold)}
-.dl.rec{border-color:var(--gold);background:rgba(212,169,60,.09)}
-.dl i{flex:none;font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a130a;font-size:19px}
-.dl b{display:block;font-size:17px;font-weight:700}
-.dl small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-@media(max-width:760px){.dls{grid-template-columns:1fr}}
+.dlw{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.dlbtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:16px;padding:14px 34px 14px 26px;border-radius:999px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;background:rgba(212,169,60,.06);will-change:transform}
+.dlbtn .fill{position:absolute;inset:0;background:var(--gold);border-radius:inherit;will-change:transform}
+.dlbtn .ic,.dlbtn .tx{position:relative;z-index:1}
+.dlbtn .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1a130a;overflow:hidden}
+.dlbtn .ic svg{display:block}
+.dlbtn .tx{text-align:right}
+.dlbtn b{display:block;font-size:19px;font-weight:700}
+.dlbtn small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.dlmore{color:var(--mute);font-size:14.5px}
+.dlmore a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .25s,border-color .25s}
+.dlmore a:hover{color:var(--gold2);border-color:var(--gold)}
+.dlmore span{margin:0 10px;opacity:.5}
+.burst{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99}
 .cinfo{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:54px;color:var(--cream)}
 .cinfo small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
 </style>
@@ -277,7 +282,8 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
   <div class="eyebrow">تواصل معنا</div><h2>خلنا نبدأ مشروعك</h2>
   <p class="lead">راسلنا بفكرتك باختصار ونرجع لك.</p>
   <a class="pill" href="mailto:info@maale.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><span dir="ltr">info@maale.sa</span><i>↗</i></a>
-  <p class="dlh">حمّل الملف التعريفي PDF</p><div class="dls"><a class="dl rec" href="Maale-Profile-Balanced.pdf" download="Maale-Profile-Balanced.pdf"><i>↓</i><span><b>النسخة المتوازنة</b><small>موصى بها · 8.8 ميغابايت</small></span></a><a class="dl" href="Maale-Profile-Tender.pdf" download="Maale-Profile-Tender.pdf"><i>↓</i><span><b>نسخة المناقصات</b><small>خفيفة · 6.5 ميغابايت</small></span></a><a class="dl" href="Maale-Profile-Print.pdf" download="Maale-Profile-Print.pdf"><i>↓</i><span><b>نسخة الطباعة</b><small>جودة عالية · 26 ميغابايت</small></span></a></div>
+  <div class="dlw"><a class="dlbtn" id="dlmain" href="Maale-Profile-Balanced.pdf" download="Maale-Profile-Balanced.pdf"><span class="fill"></span><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span><span class="tx"><b id="dlt">تحميل الملف التعريفي</b><small>PDF · 8.4 ميغابايت · موصى بها</small></span></a>
+  <p class="dlmore">نسخ أخرى: <a href="Maale-Profile-Tender.pdf" download="Maale-Profile-Tender.pdf">نسخة المناقصات · 6.1 ميغابايت</a><span>·</span><a href="Maale-Profile-Print.pdf" download="Maale-Profile-Print.pdf">نسخة الطباعة · 26.4 ميغابايت</a></p></div>
   <div class="cinfo">
     <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span> · <span dir="ltr">0125398422</span></p>
     <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
@@ -417,6 +423,40 @@ if(hasGS&&!calm){
   document.querySelectorAll('.pn').forEach(function(p,i){p.style.position=i?'relative':'relative';p.style.opacity=1;p.style.transform='none';p.style.marginBottom='30px'});
   document.getElementById('hero').style.height='auto';document.getElementById('hero').style.minHeight='100vh';
 }
+
+/* contact: magnetic buttons, fill-on-hover, download micro-animation (GSAP) */
+(function(){
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.querySelectorAll('.pill,.dlbtn').forEach(function(b){
+    var fill=b.querySelector('.fill');if(fill)gsap.set(fill,{yPercent:101});
+    if(fine&&!calm){
+      var qx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),qy=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'});
+      b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.22);qy((e.clientY-r.top-r.height/2)*.35)});
+      b.addEventListener('pointerleave',function(){qx(0);qy(0)});
+    }
+    if(fill){
+      b.addEventListener('pointerenter',function(){gsap.to(fill,{yPercent:0,duration:.45,ease:'power3.out'});gsap.to(b,{color:'#1a130a',duration:.3});if(b.querySelector('.ic'))gsap.to(b.querySelector('.ic'),{backgroundColor:'#1a130a',color:'#d4a93c',duration:.3})});
+      b.addEventListener('pointerleave',function(){gsap.to(fill,{yPercent:101,duration:.45,ease:'power3.inOut'});gsap.to(b,{color:'#e8c56a',duration:.3});if(b.querySelector('.ic'))gsap.to(b.querySelector('.ic'),{backgroundColor:'#d4a93c',color:'#1a130a',duration:.3})});
+    }
+  });
+  var main=document.getElementById('dlmain');
+  if(main&&!calm){
+    var svg=main.querySelector('.ic svg'),t=document.getElementById('dlt'),busy=false;
+    main.addEventListener('click',function(){
+      if(busy)return;busy=true;
+      var r=main.getBoundingClientRect(),ox=r.left+r.width-48,oy=r.top+r.height/2;
+      for(var i=0;i<16;i++){var d=document.createElement('i');d.className='burst';document.body.appendChild(d);var a=Math.random()*Math.PI*2,k=50+Math.random()*70;
+        gsap.fromTo(d,{x:ox,y:oy,scale:1,opacity:1},{x:ox+Math.cos(a)*k,y:oy+Math.sin(a)*k,scale:0,opacity:0,duration:.9+Math.random()*.4,ease:'power3.out',onComplete:function(){this.targets()[0].remove()}})}
+      gsap.timeline({onComplete:function(){busy=false}})
+        .to(svg,{y:34,opacity:0,duration:.28,ease:'power2.in'})
+        .set(svg,{y:-34}).to(svg,{y:0,opacity:1,duration:.4,ease:'back.out(2)'})
+        .add(function(){t.textContent='جاري التحميل…'},0)
+        .add(function(){t.textContent='تم، شكرًا لك'},1.1)
+        .add(function(){t.textContent='تحميل الملف التعريفي'},3.2);
+    });
+  }
+  if(!calm){gsap.from('.cta .pill,.dlw,.cinfo p',{y:36,opacity:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'#sec-contact',start:'top 70%',once:true}})}
+})();
 })();
 </script>
 </body>
