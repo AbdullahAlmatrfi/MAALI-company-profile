@@ -98,16 +98,17 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 
 <style>
 #stats{padding:90px 0 30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:18px 10px;text-align:center}
+.stat+.stat{border-right:1px solid var(--line)}
 .stat b{display:block;font-size:clamp(44px,6vw,72px);font-weight:800;color:var(--gold);line-height:1.1}
 .stat span{color:var(--mute)}
-@media(max-width:600px){.stats{grid-template-columns:1fr}}
+@media(max-width:600px){.stat b{font-size:40px}.stat span{font-size:13px}}
 </style>
 <section id="stats"><div class="wrap stats">
   <div class="stat"><b data-n="31">31</b><span>عضوًا في الفريق</span></div>
   <div class="stat"><b data-n="10">10</b><span>خدمات هندسية</span></div>
-  <div class="stat"><b data-n="4">4</b><span>شهادات من هيئة العقار</span></div>
+  <div class="stat"><b data-n="4">4</b><span>شهادات من الهيئة العامة للعقار</span></div>
 </div></section>
 
 <style>
@@ -151,8 +152,8 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
   <div class="stack">
     <article class="sc"><div class="t"><div class="n">01</div><h3>التصميم</h3><div class="chips"><span class="chip">التصميم المعماري</span><span class="chip">التصميم الإنشائي</span><span class="chip">التصميم الداخلي</span></div></div><div class="im"><img loading="lazy" src="img/villa.jpg" alt="تصميم معماري"></div></article>
     <article class="sc"><div class="t"><div class="n">02</div><h3>الإشراف وإدارة المشاريع</h3><div class="chips"><span class="chip">الإشراف على التنفيذ</span><span class="chip">إدارة المشاريع</span></div></div><div class="im"><img loading="lazy" src="img/structure.jpg" alt="إشراف على التنفيذ"></div></article>
-    <article class="sc"><div class="t"><div class="n">03</div><h3>التراخيص</h3><div class="chips"><span class="chip">استخراج الرخص</span></div></div><div class="im big"><span>03</span></div></article>
-    <article class="sc"><div class="t"><div class="n">04</div><h3>الدراسات</h3><div class="chips"><span class="chip">الدراسات الهيدرولوجية</span><span class="chip">الدراسات المرورية</span></div></div><div class="im big"><span>04</span></div></article>
+    <article class="sc"><div class="t"><div class="n">03</div><h3>التراخيص</h3><div class="chips"><span class="chip">استخراج الرخص</span></div></div><div class="im"><img loading="lazy" src="img/permit.jpg" alt="استخراج الرخص"></div></article>
+    <article class="sc"><div class="t"><div class="n">04</div><h3>الدراسات</h3><div class="chips"><span class="chip">الدراسات الهيدرولوجية</span><span class="chip">الدراسات المرورية</span></div></div><div class="im"><img loading="lazy" src="img/studies.jpg" alt="الدراسات المرورية والهيدرولوجية"></div></article>
     <article class="sc"><div class="t"><div class="n">05</div><h3>السلامة والصيانة</h3><div class="chips"><span class="chip">الأمن والسلامة</span><span class="chip">التشغيل والصيانة</span></div></div><div class="im"><img loading="lazy" src="img/safety.jpg" alt="السلامة"></div></article>
   </div>
 </div></section>
@@ -167,7 +168,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .work .k{position:absolute;top:16px;right:16px;background:rgba(17,12,7,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--gold2)}
 </style>
 <section id="sec-works">
-  <div class="head"><div class="eyebrow">أعمالنا</div><h2>من التصميم إلى الواقع</h2><p class="lead">اسم العميل والموقع والسنة: <span class="todo">يُستكمل</span></p></div>
+  <div class="head"><div class="eyebrow">أعمالنا</div><h2>من التصميم إلى الواقع</h2></div>
   <div class="track" id="track">
     <figure class="work"><span class="k">فلل</span><img src="img/villa.jpg" alt="واجهة فيلا"><figcaption>واجهة فيلا</figcaption></figure>
     <figure class="work"><span class="k">تجاري</span><img src="img/mall.jpg" alt="الروضة مول"><figcaption>واجهة الروضة مول</figcaption></figure>
@@ -227,19 +228,23 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .box li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
 .box li:last-child{border:0}
 .box li::before{content:"✓";color:var(--gold);font-weight:700}
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
-.logos div{height:64px;border:1px dashed var(--line);border-radius:14px}
-@media(max-width:760px){.trust{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}}
+.ph3{font-size:22px;margin:4px 0 22px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.lg{height:92px;background:#f4ecdc;border-radius:16px;display:grid;place-items:center;padding:14px 16px;transition:transform .35s,box-shadow .35s}
+.lg:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.lg{overflow:hidden}.lg img{width:auto;height:auto;max-width:100%;max-height:62px;object-fit:contain}
+.lg:nth-child(7) img{filter:brightness(0)}
+@media(max-width:900px){.logos{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.trust{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}.lg{height:74px}}
 </style>
 <section id="sec-trust"><div class="wrap">
   <div class="eyebrow">الثقة</div><h2>اعتمادات رسمية</h2>
-  <p class="lead">نعرض أسماء الشهادات. أرقامها: <span class="todo">يُستكمل</span></p>
+  
   <div class="trust">
     <div class="box"><h3>الهيئات والتسجيل</h3><ul><li>السجل التجاري</li><li>شهادة الهيئة السعودية للمهندسين</li><li>العنوان الوطني</li><li>شهادة تسجيل ضريبة القيمة المضافة</li></ul></div>
     <div class="box"><h3>شهادات الهيئة العامة للعقار</h3><ul><li>فحص المباني القائمة</li><li>فحص جودة البناء</li><li>استشاري هندسي لمشاريع البيع على الخارطة</li><li>فرز الوحدات العقارية</li></ul></div>
   </div>
-  <div style="margin-top:34px"><b style="font-weight:500">شركاء النجاح</b> <span class="todo">تُضاف الشعارات بعد التأكد من إذن العرض</span>
-    <div class="logos"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  <div class="eyebrow" style="margin-top:70px">شركاء النجاح</div><h3 class="ph3">جهات وشركات نعمل معها</h3><div class="logos"><div class="lg"><img loading="lazy" src="img/partners/p00.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p01.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p02.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p03.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p04.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p05.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p06.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p07.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p08.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p09.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p10.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p11.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p12.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p13.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p14.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p15.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p16.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p17.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p18.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p19.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p20.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p21.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p22.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p23.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p24.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p25.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p26.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p27.png" alt="شريك نجاح"></div></div>
 </div></section>
 
 <style>
@@ -256,15 +261,14 @@ textarea{min-height:120px;resize:vertical}
 </style>
 <section id="sec-contact"><div class="wrap">
   <div class="eyebrow">تواصل معنا</div><h2>خلنا نبدأ مشروعك</h2>
-  <p class="lead">اكتب لنا باختصار ونرجع لك.</p>
+  <p class="lead">اكتب لنا باختصار، ويصلنا طلبك على البريد مباشرة ونرجع لك.</p>
   <div class="cgrid">
     <div class="info">
       <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span><br><span dir="ltr">0125398422</span></p>
       <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
       <p><small>البريد</small><span dir="ltr">info@maale.sa</span></p>
-      <p><small>المدينة</small><span class="todo">يُستكمل</span></p>
     </div>
-    <form id="f"><input required placeholder="الاسم"><input required placeholder="رقم الجوال أو البريد"><select><option>نوع الجهة: فرد</option><option>جهة حكومية أو مناقصة</option><option>شركة</option></select><textarea placeholder="وش مشروعك؟"></textarea><button class="btn" type="submit">أرسل الطلب</button><div id="msg"></div></form>
+    <form id="f"><input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;padding:0;border:0"><input id="fn" required placeholder="الاسم"><input id="fc" required placeholder="رقم الجوال أو البريد"><select id="ft"><option>نوع الجهة: فرد</option><option>جهة حكومية أو مناقصة</option><option>شركة</option></select><textarea id="fm" placeholder="وش مشروعك؟"></textarea><button class="btn" type="submit">أرسل الطلب</button><div id="msg"></div></form>
   </div>
 </div></section>
 <footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · معًا.. نبني مستقبل أفضل · نسخة معاينة</footer>
@@ -293,7 +297,13 @@ groups.forEach(function(g){var h=document.createElement('div');h.className='tier
 ["محمود أبو جبل","راجين الصبحي","جواد السريحي","أنمار آل مغربي","عبدالرحمن حمو","آية العميري","مؤيد عقيلي","علوي الحداد","محمد خليل","حسن المحضار","حسن مشرعي","عقيل باعلوي","عماد سعيد"].forEach(function(n){var li=document.createElement('li');li.textContent=n;document.getElementById('names').appendChild(li)});
 
 document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open')});
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').textContent='هذه نسخة معاينة: النموذج ما يرسل شيئًا بعد. نربطه عند النشر.'});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+  var g=function(i){return document.getElementById(i).value.trim()},m=document.getElementById('msg'),bt=e.target.querySelector('button');
+  if(g('hp'))return;bt.disabled=true;m.textContent='جاري الإرسال…';
+  fetch('https://formsubmit.co/ajax/adulmdul135@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({_subject:'طلب جديد من موقع معالي',_template:'table',_captcha:'false','الاسم':g('fn'),'التواصل':g('fc'),'نوع الجهة':g('ft'),'المشروع':g('fm')})})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent='وصل طلبك. نرجع لك قريبًا بإذن الله.';e.target.reset();bt.disabled=false})
+  .catch(function(){m.textContent='تعذر الإرسال الآن. تواصل معنا على 0125398422 أو info@maale.sa';bt.disabled=false})});
 
 var lenis=null,hasGS=!!(window.gsap&&window.ScrollTrigger);
 if(hasGS)gsap.registerPlugin(ScrollTrigger);
