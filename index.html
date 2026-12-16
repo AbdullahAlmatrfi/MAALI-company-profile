@@ -261,6 +261,15 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .pill.alt{margin-top:0;padding:16px 32px;background:transparent;color:var(--gold2);border:1px solid var(--gold);font-size:clamp(16px,2vw,20px);gap:12px}
 .pill.alt i{width:32px;height:32px;font-size:17px}
 .pill.alt:hover{background:rgba(212,169,60,.12);box-shadow:none}
+.dlh{margin-top:46px;color:var(--mute);font-size:15px}
+.dls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:780px;margin:14px auto 0}
+.dl{display:flex;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--cream);text-decoration:none;text-align:right;transition:transform .35s,border-color .3s,background .3s}
+.dl:hover{transform:translateY(-4px);border-color:var(--gold)}
+.dl.rec{border-color:var(--gold);background:rgba(212,169,60,.09)}
+.dl i{flex:none;font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#1a130a;font-size:19px}
+.dl b{display:block;font-size:17px;font-weight:700}
+.dl small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+@media(max-width:760px){.dls{grid-template-columns:1fr}}
 .cinfo{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:54px;color:var(--cream)}
 .cinfo small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
 </style>
@@ -268,13 +277,13 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
   <div class="eyebrow">تواصل معنا</div><h2>خلنا نبدأ مشروعك</h2>
   <p class="lead">راسلنا بفكرتك باختصار ونرجع لك.</p>
   <a class="pill" href="mailto:info@maale.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><span dir="ltr">info@maale.sa</span><i>↗</i></a>
-  <div class="row2"><a class="pill alt" href="Maale-Company-Profile.pdf" download="Maale-Company-Profile.pdf"><span>تحميل الملف التعريفي PDF</span><i>↓</i></a></div>
+  <p class="dlh">حمّل الملف التعريفي PDF</p><div class="dls"><a class="dl rec" href="Maale-Profile-Balanced.pdf" download="Maale-Profile-Balanced.pdf"><i>↓</i><span><b>النسخة المتوازنة</b><small>موصى بها · 8.8 ميغابايت</small></span></a><a class="dl" href="Maale-Profile-Tender.pdf" download="Maale-Profile-Tender.pdf"><i>↓</i><span><b>نسخة المناقصات</b><small>خفيفة · 6.5 ميغابايت</small></span></a><a class="dl" href="Maale-Profile-Print.pdf" download="Maale-Profile-Print.pdf"><i>↓</i><span><b>نسخة الطباعة</b><small>جودة عالية · 26 ميغابايت</small></span></a></div>
   <div class="cinfo">
     <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span> · <span dir="ltr">0125398422</span></p>
     <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
   </div>
 </div></section>
-<footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · معًا.. نبني مستقبل أفضل · <a href="Maale-Company-Profile.pdf" download style="color:var(--gold2)">الملف التعريفي PDF</a> · نسخة معاينة</footer>
+<footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · معًا.. نبني مستقبل أفضل · <a href="#sec-contact" style="color:var(--gold2)">الملف التعريفي PDF</a> · نسخة معاينة</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
