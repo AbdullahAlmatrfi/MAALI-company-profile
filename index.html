@@ -228,31 +228,37 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </div></section>
 
 <style>
-#sec-trust{padding:90px 0;background:var(--bg2);border-block:1px solid var(--line)}
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.box h3{font-size:21px;margin-bottom:12px}
-.box li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
-.box li:last-child{border:0}
-.box li::before{content:"✓";color:var(--gold);font-weight:700}
-.ph3{font-size:22px;margin:4px 0 22px}
-.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.lg{height:92px;background:#f4ecdc;border-radius:16px;display:grid;place-items:center;padding:14px 16px;transition:transform .35s,box-shadow .35s}
-.lg:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.lg{overflow:hidden}.lg img{width:auto;height:auto;max-width:100%;max-height:62px;object-fit:contain}
-.lg:nth-child(7) img{filter:brightness(0)}
-@media(max-width:900px){.logos{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:760px){.trust{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}.lg{height:74px}}
+#sec-trust{padding:100px 0 90px;background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+#sec-trust h2{margin-bottom:6px}
+.cg{margin-top:34px}.cg h3{font-size:19px;color:var(--gold2);margin-bottom:14px}
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cd{position:relative;border:1px solid var(--line);border-radius:22px;padding:26px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:var(--card);overflow:hidden;--mx:50%;--my:50%}
+.cd::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(212,169,60,.22),transparent 70%);opacity:0;transition:opacity .35s}
+.cd:hover::before{opacity:1}
+.cd svg{position:relative;width:38px;height:38px;fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cd span{position:relative;font-size:18px;font-weight:700;line-height:1.5}
+.ph3{font-size:24px;margin:4px 0 26px}
+.mq{direction:ltr;overflow:hidden;margin-top:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mt{display:flex;gap:14px;width:max-content;animation:mqa 48s linear infinite}
+.mq.r .mt{animation-direction:reverse;animation-duration:56s}
+.mq:hover .mt{animation-play-state:paused}
+@keyframes mqa{to{transform:translateX(-50%)}}
+.lg{flex:none;width:170px;height:92px;background:#f4ecdc;border-radius:18px;display:grid;place-items:center;padding:14px 18px;overflow:hidden;transition:transform .35s}
+.lg:hover{transform:translateY(-5px)}
+.lg img{width:auto;height:auto;max-width:100%;max-height:62px;object-fit:contain}
+.lg.inv img{filter:brightness(0)}
+@media(max-width:900px){.cs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.cs{grid-template-columns:1fr}.cd{min-height:0;flex-direction:row;align-items:center}.lg{width:130px;height:74px}}
+@media(prefers-reduced-motion:reduce){.mt{animation:none}.mq{overflow-x:auto}}
 </style>
 <section id="sec-trust"><div class="wrap">
   <div class="eyebrow">الثقة</div><h2>اعتمادات رسمية</h2>
-  
-  <div class="trust">
-    <div class="box"><h3>الهيئات والتسجيل</h3><ul><li>السجل التجاري</li><li>شهادة الهيئة السعودية للمهندسين</li><li>العنوان الوطني</li><li>شهادة تسجيل ضريبة القيمة المضافة</li></ul></div>
-    <div class="box"><h3>شهادات الهيئة العامة للعقار</h3><ul><li>فحص المباني القائمة</li><li>فحص جودة البناء</li><li>استشاري هندسي لمشاريع البيع على الخارطة</li><li>فرز الوحدات العقارية</li></ul></div>
-  </div>
-  <div class="eyebrow" style="margin-top:70px">شركاء النجاح</div><h3 class="ph3">جهات وشركات نعمل معها</h3><div class="logos"><div class="lg"><img loading="lazy" src="img/partners/p00.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p01.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p02.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p03.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p04.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p05.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p06.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p07.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p08.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p09.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p10.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p11.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p12.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p13.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p14.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p15.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p16.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p17.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p18.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p19.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p20.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p21.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p22.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p23.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p24.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p25.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p26.png" alt="شريك نجاح"></div><div class="lg"><img loading="lazy" src="img/partners/p27.png" alt="شريك نجاح"></div></div>
-</div></section>
+  <div class="cg"><h3>الهيئات والتسجيل</h3><div class="cs"><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>السجل التجاري</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>شهادة الهيئة السعودية للمهندسين</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>العنوان الوطني</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>شهادة تسجيل ضريبة القيمة المضافة</span></div></div></div><div class="cg"><h3>شهادات الهيئة العامة للعقار</h3><div class="cs"><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>فحص المباني القائمة</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>فحص جودة البناء</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>استشاري هندسي لمشاريع البيع على الخارطة</span></div><div class="cd"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>فرز الوحدات العقارية</span></div></div></div>
+  <div class="eyebrow" style="margin-top:80px">شركاء النجاح</div><h3 class="ph3">جهات وشركات نعمل معها</h3>
+</div>
+<div class="mq"><div class="mt"><div class="lg"><img src="img/partners/p00.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p01.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p02.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p03.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p04.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p05.png" alt="" loading="lazy"></div><div class="lg inv"><img src="img/partners/p06.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p07.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p08.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p09.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p10.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p11.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p12.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p13.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p00.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p01.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p02.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p03.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p04.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p05.png" alt="" loading="lazy"></div><div class="lg inv"><img src="img/partners/p06.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p07.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p08.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p09.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p10.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p11.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p12.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p13.png" alt="" loading="lazy"></div></div></div>
+<div class="mq r"><div class="mt"><div class="lg"><img src="img/partners/p14.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p15.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p16.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p17.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p18.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p19.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p20.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p21.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p22.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p23.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p24.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p25.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p26.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p27.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p14.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p15.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p16.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p17.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p18.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p19.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p20.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p21.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p22.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p23.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p24.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p25.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p26.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p27.png" alt="" loading="lazy"></div></div></div>
+</section>
 
 <style>
 #sec-contact{padding:110px 0 120px}
@@ -504,6 +510,10 @@ if(hasGS&&!calm){
   lb.querySelector('.x').onclick=close;lb.querySelector('.nx').onclick=function(){open(cur+1)};lb.querySelector('.pv2').onclick=function(){open(cur-1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
+})();
+/* trust: cursor spotlight on credential cards */
+(function(){
+  document.querySelectorAll('.cd').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 })();
 })();
 </script>
