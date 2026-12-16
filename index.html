@@ -113,6 +113,32 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .stat span{color:var(--mute)}
 @media(max-width:600px){.stat b{font-size:40px}.stat span{font-size:13px}}
 </style>
+<style>
+/* stronger look: stats, paths, contact */
+#stats{padding:120px 0 50px}
+.stat b{font-size:clamp(66px,10.5vw,150px);letter-spacing:-2px;background:linear-gradient(180deg,#FFEBB0 0%,#D4A93C 55%,#8a6a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:6px;font-size:clamp(14px,1.4vw,19px)}
+@media(max-width:600px){.stat b{font-size:46px}}
+#paths{padding:90px 0}
+.path{position:relative;overflow:hidden;min-height:430px;padding:0;justify-content:flex-end;background:#120d07!important;isolation:isolate}
+.path .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.55) saturate(.85);transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
+.path::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,7,4,.1) 25%,rgba(10,7,4,.92))}
+.path:hover .pi{transform:scale(1.13);filter:brightness(.8) saturate(1)}
+.path .pb{padding:38px}
+.path .pn2{display:inline-block;color:var(--gold2);font-weight:700;border:1px solid var(--gold);border-radius:999px;padding:2px 14px;font-size:14px;margin-bottom:14px}
+.path h3{font-size:clamp(28px,3.2vw,42px)}
+.path .go{display:inline-flex;align-items:center;gap:12px;margin-top:22px}
+.path .go i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1a130a;font-size:19px;transition:transform .4s}
+.path:hover .go i{transform:rotate(45deg) scale(1.1)}
+#sec-contact{position:relative;overflow:hidden;padding:140px 0 150px;background:radial-gradient(ellipse at 50% 0%,rgba(212,169,60,.16),transparent 60%)}
+#sec-contact::before{content:"";position:absolute;left:50%;top:-20%;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:radial-gradient(circle,rgba(212,169,60,.13),transparent 65%);animation:orb 14s ease-in-out infinite alternate;pointer-events:none}
+#sec-contact::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(212,169,60,.07) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(212,169,60,.07) 0 1px,transparent 1px 64px);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 40%,#000,transparent 70%);pointer-events:none}
+#sec-contact .wrap{position:relative;z-index:1}
+@keyframes orb{to{transform:translate(120px,80px) scale(1.15)}}
+#sec-contact h2{font-size:clamp(44px,8vw,112px);line-height:1.05;margin:10px 0 14px}
+#sec-contact .lead{font-size:clamp(17px,1.8vw,22px)}
+@media(prefers-reduced-motion:reduce){#sec-contact::before{animation:none}}
+</style>
 <section id="stats"><div class="wrap stats">
   <div class="stat"><b data-n="31">31</b><span>عضوًا في الفريق</span></div>
   <div class="stat"><b data-n="10">10</b><span>خدمات هندسية</span></div>
@@ -134,10 +160,9 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <section id="paths"><div class="wrap">
   <div class="eyebrow">من أنت؟</div><h2>اختر الطريق الأقرب لك</h2>
   <div class="grid">
-    <a class="path p1" href="#sec-trust" data-go="sec-trust"><div><h3>للجهات والمناقصات</h3><p>اعتمادات رسمية، وفريق هندسي متكامل، وخبرة في المشاريع التجارية والسكنية.</p></div><span class="go">شاهد الاعتمادات ←</span></a>
-    <a class="path p2" href="#sec-services" data-go="sec-services"><div><h3>للأفراد وبناء البيوت</h3><p>من فكرة بيتك إلى الرخصة والتصميم والإشراف، كل شيء عند جهة واحدة.</p></div><span class="go">شاهد الخدمات ←</span></a>
-  </div>
-</div></section>
+    <a class="path p1" href="#sec-trust" data-go="sec-trust"><img class="pi" src="img/mall.jpg" alt="" loading="lazy"><div class="pb"><span class="pn2">01</span><h3>للجهات والمناقصات</h3><p>اعتمادات رسمية، وفريق هندسي متكامل، وخبرة في المشاريع التجارية والسكنية.</p><span class="go">شاهد الاعتمادات <i>↗</i></span></div></a>
+    <a class="path p2" href="#sec-services" data-go="sec-services"><img class="pi" src="img/villa.jpg" alt="" loading="lazy"><div class="pb"><span class="pn2">02</span><h3>للأفراد وبناء البيوت</h3><p>من فكرة بيتك إلى الرخصة والتصميم والإشراف، كل شيء عند جهة واحدة.</p><span class="go">شاهد الخدمات <i>↗</i></span></div></a>
+  </div></section>
 
 <style>
 #sec-services{padding:100px 0 70px}
