@@ -187,35 +187,37 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .tier small{color:var(--mute);font-weight:400;font-size:14px}
 .org{display:flex;flex-direction:column;align-items:center}
 .org .row{display:grid;gap:18px;width:100%}
-.org .r5{grid-template-columns:repeat(5,1fr);position:relative;padding-top:34px}
+.org .r5{grid-template-columns:repeat(5,1fr);position:relative;padding-top:34px;max-width:calc(71.5% + 10px);gap:14px}
 .org .r5::before{content:"";position:absolute;top:0;right:10%;left:10%;height:1px;background:var(--line)}
 .org .r5 .mem::before{content:"";position:absolute;top:-34px;right:50%;width:1px;height:34px;background:var(--line)}
 .org .stem{width:1px;height:30px;background:var(--gold);opacity:.6}
-.org .top{width:min(250px,56%)}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
+.org .top{width:calc((100% - 84px)/7);min-width:130px}
+.team{display:grid;grid-template-columns:repeat(7,1fr);gap:26px 14px}
 .mem{position:relative;display:block}
-.ph{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#1a130a;border:1px solid var(--line);transition:border-color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.ph{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#1a130a;border:1px solid var(--line);transition:border-color .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
 .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06) brightness(.92) sepia(.28);transition:filter .5s,transform .7s cubic-bezier(.2,.7,.2,1)}
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(17,12,7,.78));opacity:.9;pointer-events:none}
 .ph.mono{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#3a2a0e,#1a130a)}
 .ph.mono span{font-size:clamp(54px,7vw,92px);font-weight:800;color:rgba(212,169,60,.8);line-height:1}
 .mem:hover .ph{border-color:var(--gold);transform:translateY(-6px)}
 .mem:hover .ph img{filter:grayscale(0) contrast(1.02) brightness(1) sepia(0);transform:scale(1.06)}
-.mem h4{font-size:18px;font-weight:700;margin-top:12px;line-height:1.4}
-.mem p{color:var(--mute);font-size:14.5px}
-.mem.big h4{font-size:21px}
+.mem h4{font-size:15.5px;font-weight:700;margin-top:10px;line-height:1.4}
+.mem p{color:var(--mute);font-size:13px;line-height:1.5}
+.mem.big h4{font-size:15.5px}
 .names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px;list-style:none}
 .names li{color:var(--mute);font-size:15.5px;padding:7px 0;border-bottom:1px solid rgba(212,169,60,.1);transition:color .25s,padding .25s}
 .names li:hover{color:var(--gold2);padding-right:8px}
-@media(max-width:900px){.team{grid-template-columns:repeat(3,1fr)}.names{grid-template-columns:repeat(3,1fr)}.org .r5{grid-template-columns:repeat(3,1fr)}.org .r5::before,.org .r5 .mem::before{display:none}.org .r5{padding-top:0}}
-@media(max-width:600px){.team,.org .r5{grid-template-columns:1fr 1fr;gap:20px 12px}.names{grid-template-columns:1fr 1fr}}
+@media(max-width:1100px){.team{grid-template-columns:repeat(5,1fr)}.org .r5{max-width:100%}.org .top{width:calc((100% - 56px)/5)}}
+@media(max-width:900px){.team{grid-template-columns:repeat(4,1fr)}.org .top{width:150px}.names{grid-template-columns:repeat(3,1fr)}.org .r5{grid-template-columns:repeat(3,1fr);max-width:100%}.org .r5::before,.org .r5 .mem::before{display:none}.org .r5{padding-top:0}}
+@media(max-width:600px){.team,.org .r5{grid-template-columns:1fr 1fr;gap:20px 12px}.org .top{width:46%}.names{grid-template-columns:1fr 1fr}}
 </style>
 <section id="sec-team"><div class="wrap">
   <div class="eyebrow">فريقنا</div><h2>الناس خلف كل مشروع</h2>
-  <p class="lead">واحد وثلاثون عضوًا، مرتبون كما في الهيكل التنظيمي: من القيادة إلى الأقسام الهندسية إلى بقية الفريق.</p>
+  <p class="lead">واحد وثلاثون عضوًا، مرتبون كما في الهيكل التنظيمي.</p>
   <div class="tier">القيادة <small>الهيكل التنظيمي</small></div>
   <div class="org"><div class="top" id="o-top"></div><div class="stem"></div><div class="row r5" id="o-row"></div></div>
-  <div id="groups"></div>
+  <div class="tier">المهندسون <small>مرتبون بحسب التخصص</small></div>
+  <div class="team" id="team"></div>
   <div class="tier">وبقية الفريق <small>الإدارة والدعم والأقسام الفنية</small></div>
   <ul class="names" id="names"></ul>
 </div></section>
@@ -248,30 +250,31 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </div></section>
 
 <style>
-#sec-contact{padding:100px 0}
-.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:30px}
-.info p{margin-bottom:16px;font-size:19px}
-.info small{display:block;color:var(--mute);font-size:14px}
-form{display:grid;gap:12px}
-input,select,textarea{font-family:inherit;font-size:16px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--cream);width:100%}
-input::placeholder,textarea::placeholder{color:#8f8168}
-textarea{min-height:120px;resize:vertical}
-#msg{color:var(--gold2);font-size:15px;min-height:24px}
-@media(max-width:800px){.cgrid{grid-template-columns:1fr}}
+#sec-contact{padding:110px 0 120px}
+.cta{text-align:center}
+.cta .eyebrow{justify-content:center}.cta .lead{margin-inline:auto;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:18px;margin-top:34px;padding:24px 48px;border-radius:999px;background:var(--gold);color:#1a130a;font-size:clamp(20px,3vw,30px);font-weight:700;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .3s}
+.pill i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1a130a;color:var(--gold);font-size:22px;transition:transform .35s}
+.pill:hover{transform:translateY(-5px);background:var(--gold2);box-shadow:0 18px 40px rgba(212,169,60,.28)}
+.pill:hover i{transform:rotate(45deg)}
+.cta .row2{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.pill.alt{margin-top:0;padding:16px 32px;background:transparent;color:var(--gold2);border:1px solid var(--gold);font-size:clamp(16px,2vw,20px);gap:12px}
+.pill.alt i{width:32px;height:32px;font-size:17px}
+.pill.alt:hover{background:rgba(212,169,60,.12);box-shadow:none}
+.cinfo{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:54px;color:var(--cream)}
+.cinfo small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
 </style>
-<section id="sec-contact"><div class="wrap">
+<section id="sec-contact"><div class="wrap cta">
   <div class="eyebrow">تواصل معنا</div><h2>خلنا نبدأ مشروعك</h2>
-  <p class="lead">اكتب لنا باختصار، ويصلنا طلبك على البريد مباشرة ونرجع لك.</p>
-  <div class="cgrid">
-    <div class="info">
-      <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span><br><span dir="ltr">0125398422</span></p>
-      <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
-      <p><small>البريد</small><span dir="ltr">info@maale.sa</span></p>
-    </div>
-    <form id="f"><input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;padding:0;border:0"><input id="fn" required placeholder="الاسم"><input id="fc" required placeholder="رقم الجوال أو البريد"><select id="ft"><option>نوع الجهة: فرد</option><option>جهة حكومية أو مناقصة</option><option>شركة</option></select><textarea id="fm" placeholder="وش مشروعك؟"></textarea><button class="btn" type="submit">أرسل الطلب</button><div id="msg"></div></form>
+  <p class="lead">راسلنا بفكرتك باختصار ونرجع لك.</p>
+  <a class="pill" href="mailto:info@maale.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><span dir="ltr">info@maale.sa</span><i>↗</i></a>
+  <div class="row2"><a class="pill alt" href="Maale-Company-Profile.pdf" download="Maale-Company-Profile.pdf"><span>تحميل الملف التعريفي PDF</span><i>↓</i></a></div>
+  <div class="cinfo">
+    <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span> · <span dir="ltr">0125398422</span></p>
+    <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
   </div>
 </div></section>
-<footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · معًا.. نبني مستقبل أفضل · نسخة معاينة</footer>
+<footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · معًا.. نبني مستقبل أفضل · <a href="Maale-Company-Profile.pdf" download style="color:var(--gold2)">الملف التعريفي PDF</a> · نسخة معاينة</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -292,18 +295,10 @@ var groups=[
 ["الهندسة المدنية والإنشائية",[["mostafa","د. مصطفى الأهواني","دكتور ومهندس مدني"],["ahmed","م. أحمد سراج الدين","مهندس مدني"],["ayman","م. أيمن الجهني","مهندس مدني"],["baraa","د. براء الفاسي","دكتور ومهندس مدني، نقل ومرور"]]],
 ["الكهرباء والميكانيكا",[["moataz","م. معتز الشريف","مهندس كهرباء"],["waleed","م. وليد الغامدي","مهندس كهرباء"],["essam","م. عصام العبادي","مهندس ميكانيكا"]]],
 ["المساحة والسلامة",[["muslim","م. أحمد مسلم","مهندس مساحة"],["hamza","م. حمزة الشخاتره","مهندس أمن وسلامة"]]]];
-var gw=document.getElementById('groups');
-groups.forEach(function(g){var h=document.createElement('div');h.className='tier';h.textContent=g[0];var gr=document.createElement('div');gr.className='team';g[1].forEach(function(p){gr.appendChild(card(p))});gw.append(h,gr)});
+var tm=document.getElementById('team');groups.forEach(function(g){g[1].forEach(function(p){tm.appendChild(card(p))})});
 ["محمود أبو جبل","راجين الصبحي","جواد السريحي","أنمار آل مغربي","عبدالرحمن حمو","آية العميري","مؤيد عقيلي","علوي الحداد","محمد خليل","حسن المحضار","حسن مشرعي","عقيل باعلوي","عماد سعيد"].forEach(function(n){var li=document.createElement('li');li.textContent=n;document.getElementById('names').appendChild(li)});
 
 document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open')});
-document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
-  var g=function(i){return document.getElementById(i).value.trim()},m=document.getElementById('msg'),bt=e.target.querySelector('button');
-  if(g('hp'))return;bt.disabled=true;m.textContent='جاري الإرسال…';
-  fetch('https://formsubmit.co/ajax/adulmdul135@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({_subject:'طلب جديد من موقع معالي',_template:'table',_captcha:'false','الاسم':g('fn'),'التواصل':g('fc'),'نوع الجهة':g('ft'),'المشروع':g('fm')})})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){m.textContent='وصل طلبك. نرجع لك قريبًا بإذن الله.';e.target.reset();bt.disabled=false})
-  .catch(function(){m.textContent='تعذر الإرسال الآن. تواصل معنا على 0125398422 أو info@maale.sa';bt.disabled=false})});
 
 var lenis=null,hasGS=!!(window.gsap&&window.ScrollTrigger);
 if(hasGS)gsap.registerPlugin(ScrollTrigger);
