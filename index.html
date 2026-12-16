@@ -425,7 +425,7 @@ try{
   var g1=document.createElement('canvas'),g2=document.createElement('canvas'),g3=document.createElement('canvas'),x1=g1.getContext('2d'),x2=g2.getContext('2d'),x3=g3.getContext('2d'),lastT=0,ema=16,lowN=0,quality=2,glowOn=true,fr=0,gcv=document.getElementById('glow'),gctx=gcv.getContext('2d'),mx=0,my=0,mxs=0,mys=0,t0=null,hf=document.getElementById('hf'),hbar=document.getElementById('hbar'),hfPrev=0;
   document.getElementById('hero').addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
   var hero=document.getElementById('hero'),visible=true;
-  function size(){var w=hero.clientWidth,h=hero.clientHeight;setPR(w,h,PK);renderer.setSize(w,h,false);gcv.width=Math.ceil(w/6);gcv.height=Math.ceil(h/6);g1.width=gcv.width;g1.height=gcv.height;g2.width=Math.ceil(w/18);g2.height=Math.ceil(h/18);g3.width=Math.ceil(w/54)+1;g3.height=Math.ceil(h/54)+1;cam.aspect=w/h;cam.updateProjectionMatrix();cam.userData.narrow=w<700}
+  function size(){var w=hero.clientWidth,h=hero.clientHeight;setPR(w,h,PK);renderer.setSize(w,h,false);gcv.width=Math.ceil(w/6);gcv.height=Math.ceil(h/6);g1.width=gcv.width;g1.height=gcv.height;g2.width=Math.ceil(w/18);g2.height=Math.ceil(h/18);g3.width=Math.ceil(w/54)+1;g3.height=Math.ceil(h/54)+1;cam.aspect=w/h;var kf=Math.min(2.6,Math.max(1,1.6/(w/h)));cam.fov=2*Math.atan(Math.tan(23*Math.PI/180)*kf)*180/Math.PI;cam.updateProjectionMatrix();cam.userData.narrow=w<700}
   size();window.addEventListener('resize',size);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting},{rootMargin:'200px'}).observe(hero);
   var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
@@ -455,7 +455,7 @@ try{
     hbar.style.transform='scaleX('+Math.min(1,p)+')';
     jib.rotation.y=time*.00012+p*1.2;
     mxs+=(mx-mxs)*.05;mys+=(my-mys)*.05;
-    var nar=cam.userData.narrow,r=(nar?22:17)-(nar?13:10)*e+(1-ie)*10,h=8.2-6*e+(1-ie)*6+(nar?0:-mys*.7*(1-e)),th=.8-1.55*e+time*.00003*(1-e)+(1-ie)*1.1+(nar?0:mxs*.22*(1-e));
+    var nar=cam.userData.narrow,r=17-10*e+(1-ie)*10,h=8.2-6*e+(1-ie)*6+(nar?0:-mys*.7*(1-e)),th=.8-1.55*e+time*.00003*(1-e)+(1-ie)*1.1+(nar?0:mxs*.22*(1-e));
     cam.position.set(Math.sin(th)*r,h,Math.cos(th)*r);
     cam.lookAt(nar?0:-1.4,1.4+2.4*e,0);
     pts.rotation.y=time*.00002;
