@@ -157,26 +157,33 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </div></section>
 
 <style>
-#sec-works{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:var(--bg2);border-block:1px solid var(--line)}
-#sec-works .head{padding:0 max(24px,6vw);margin-bottom:26px}
-.track{display:flex;gap:22px;width:max-content;padding:0 max(24px,6vw);will-change:transform}
-.work{position:relative;width:min(520px,78vw);height:min(52vh,420px);border-radius:24px;overflow:hidden;flex:none;background:#000}
-.work img{width:100%;height:100%;object-fit:cover}
-.work figcaption{position:absolute;inset:auto 0 0 0;padding:44px 22px 18px;background:linear-gradient(transparent,rgba(10,7,4,.9));font-weight:700;font-size:19px}
-.work .k{position:absolute;top:16px;right:16px;background:rgba(17,12,7,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--gold2)}
+#sec-works{padding:100px 0 80px;background:var(--bg2);border-block:1px solid var(--line)}
+#sec-works .head{padding:0 max(24px,6vw);margin-bottom:30px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,24vh,260px);gap:14px;padding:0 max(24px,6vw)}
+.work{position:relative;border-radius:24px;overflow:hidden;background:#000;cursor:zoom-in;outline:none;border:1px solid rgba(212,169,60,.14)}
+.work.g1{grid-column:span 2;grid-row:span 2}.work.g2{grid-column:span 2}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .5s;filter:brightness(.82)}
+.work:hover img,.work:focus-visible img{transform:scale(1.08);filter:brightness(1)}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,7,4,.88));pointer-events:none}
+.work figcaption{position:absolute;z-index:2;inset:auto 0 0 0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translateY(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.work:hover figcaption,.work:focus-visible figcaption{transform:none}
+.work figcaption b{font-size:19px}
+.work figcaption i{font-style:normal;font-size:13px;color:#1b140b;background:var(--gold2);border-radius:999px;padding:3px 14px;opacity:0;transform:translateY(8px);transition:.4s}
+.work:hover figcaption i,.work:focus-visible figcaption i{opacity:1;transform:none}
+.work .k{position:absolute;z-index:2;top:16px;right:16px;background:rgba(17,12,7,.6);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--gold2)}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(8,6,3,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:30px}
+#lb.on{display:flex}
+#lb img{max-width:min(1100px,92vw);max-height:76vh;border-radius:20px;border:1px solid var(--line);object-fit:contain}
+#lb p{font-size:20px;font-weight:700}
+#lb button{position:absolute;background:rgba(212,169,60,.14);border:1px solid var(--line);color:var(--cream);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+#lb .x{top:22px;left:22px}#lb .nx{top:50%;left:22px}#lb .pv2{top:50%;right:22px}
+@media(max-width:900px){#sec-works{padding:80px 0 50px}.track{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.work.g1{grid-column:span 2;grid-row:span 1}.work.g2{grid-column:span 2}.work figcaption{transform:none;padding:14px}.work figcaption b{font-size:15px}.work figcaption i{display:none}}
 </style>
 <section id="sec-works">
   <div class="head"><div class="eyebrow">أعمالنا</div><h2>من التصميم إلى الواقع</h2></div>
-  <div class="track" id="track">
-    <figure class="work"><span class="k">فلل</span><img src="img/villa.jpg" alt="واجهة فيلا"><figcaption>واجهة فيلا</figcaption></figure>
-    <figure class="work"><span class="k">تجاري</span><img src="img/mall.jpg" alt="الروضة مول"><figcaption>واجهة الروضة مول</figcaption></figure>
-    <figure class="work"><span class="k">داخلي</span><img src="img/cafe.jpg" alt="مقهى"><figcaption>تصميم داخلي: مقهى</figcaption></figure>
-    <figure class="work"><span class="k">داخلي</span><img src="img/dental.jpg" alt="عيادة أسنان"><figcaption>تصميم داخلي: عيادة أسنان</figcaption></figure>
-    <figure class="work"><span class="k">داخلي</span><img src="img/gym.jpg" alt="نادي رياضي"><figcaption>تصميم داخلي: نادي رياضي</figcaption></figure>
-    <figure class="work"><span class="k">إنشائي</span><img src="img/structure.jpg" alt="مخططات إنشائية"><figcaption>المخططات الإنشائية</figcaption></figure>
-    <figure class="work"><span class="k">سلامة</span><img src="img/safety.jpg" alt="السلامة من الحريق"><figcaption>السلامة والوقاية من الحريق</figcaption></figure>
-  </div>
+  <div class="track" id="track"><figure class="work g1" tabindex="0" data-i="0"><img src="img/villa.jpg" alt="واجهة فيلا" loading="lazy"><span class="k">فلل</span><figcaption><b>واجهة فيلا</b><i>عرض</i></figcaption></figure><figure class="work g2" tabindex="0" data-i="1"><img src="img/mall.jpg" alt="واجهة الروضة مول" loading="lazy"><span class="k">تجاري</span><figcaption><b>واجهة الروضة مول</b><i>عرض</i></figcaption></figure><figure class="work " tabindex="0" data-i="2"><img src="img/cafe.jpg" alt="تصميم داخلي: مقهى" loading="lazy"><span class="k">داخلي</span><figcaption><b>تصميم داخلي: مقهى</b><i>عرض</i></figcaption></figure><figure class="work " tabindex="0" data-i="3"><img src="img/dental.jpg" alt="تصميم داخلي: عيادة أسنان" loading="lazy"><span class="k">داخلي</span><figcaption><b>تصميم داخلي: عيادة أسنان</b><i>عرض</i></figcaption></figure><figure class="work g2" tabindex="0" data-i="4"><img src="img/gym.jpg" alt="تصميم داخلي: نادي رياضي" loading="lazy"><span class="k">داخلي</span><figcaption><b>تصميم داخلي: نادي رياضي</b><i>عرض</i></figcaption></figure><figure class="work " tabindex="0" data-i="5"><img src="img/structure.jpg" alt="المخططات الإنشائية" loading="lazy"><span class="k">إنشائي</span><figcaption><b>المخططات الإنشائية</b><i>عرض</i></figcaption></figure><figure class="work " tabindex="0" data-i="6"><img src="img/safety.jpg" alt="السلامة والوقاية من الحريق" loading="lazy"><span class="k">سلامة</span><figcaption><b>السلامة والوقاية من الحريق</b><i>عرض</i></figcaption></figure></div>
 </section>
+<div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="إغلاق">✕</button><button class="pv2" aria-label="السابق">›</button><img alt=""><p></p><button class="nx" aria-label="التالي">‹</button></div>
 
 <style>
 #sec-team{padding:100px 0}
@@ -423,11 +430,9 @@ if(hasGS&&!calm){
   gsap.utils.toArray('.eyebrow,.lead,.stat,.path,.mem,.box,.tier,.names li').forEach(function(el){gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}})});
 
 
-  var trk=document.getElementById('track'),dist=function(){return Math.max(0,trk.offsetWidth-window.innerWidth)};
-  gsap.to(trk,{x:function(){return dist()},ease:'none',scrollTrigger:{trigger:'#sec-works',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
   window.addEventListener('load',function(){ScrollTrigger.refresh()});
 }else{
-  document.getElementById('sec-works').style.height='auto';document.getElementById('track').style.overflowX='auto';
+  
   document.querySelectorAll('.pn').forEach(function(p,i){p.style.position=i?'relative':'relative';p.style.opacity=1;p.style.transform='none';p.style.marginBottom='30px'});
   document.getElementById('hero').style.height='auto';document.getElementById('hero').style.minHeight='100vh';
 }
@@ -488,6 +493,17 @@ if(hasGS&&!calm){
   if(!calm&&window.gsap&&window.ScrollTrigger){
     gsap.from(ps,{y:70,opacity:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.acc',start:'top 82%'}});
   }
+})();
+/* works: bento grid, staggered reveal, lightbox */
+(function(){
+  var ws=[].slice.call(document.querySelectorAll('#track .work')),lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p'),cur=0;
+  if(!calm&&window.gsap&&window.ScrollTrigger)gsap.from(ws,{y:60,opacity:0,scale:.96,duration:.9,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'#track',start:'top 85%',once:true}});
+  function open(i){cur=(i+ws.length)%ws.length;var im=ws[cur].querySelector('img');li.src=im.src;lp.textContent=im.alt;lb.classList.add('on');if(window.gsap&&!calm)gsap.fromTo(li,{scale:.92,opacity:0},{scale:1,opacity:1,duration:.5,ease:'power3.out'})}
+  function close(){lb.classList.remove('on')}
+  ws.forEach(function(w,i){w.addEventListener('click',function(){open(i)});w.addEventListener('keydown',function(e){if(e.key==='Enter')open(i)})});
+  lb.querySelector('.x').onclick=close;lb.querySelector('.nx').onclick=function(){open(cur+1)};lb.querySelector('.pv2').onclick=function(){open(cur-1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
 })();
 })();
 </script>
