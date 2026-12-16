@@ -61,6 +61,14 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <style>
 #hero{height:100vh;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2a1f10 0%,var(--bg) 65%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;filter:blur(10px) brightness(1.2);opacity:.6}
+.pn h1 em,.pn h3 em{background:linear-gradient(100deg,#D4A93C 20%,#FFEBB0 50%,#D4A93C 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shm 5s linear infinite}
+@keyframes shm{to{background-position:-250% 0}}
+.hud{position:absolute;left:28px;bottom:30px;display:flex;align-items:baseline;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap;width:150px}
+.hud b{font-size:44px;line-height:1;color:var(--gold2);font-weight:800;direction:ltr}
+.hud i{font-style:normal;direction:ltr}
+.hud .hb{flex:0 0 100%;height:2px;background:rgba(243,233,210,.15);margin-top:8px;border-radius:2px;overflow:hidden}
+.hud u{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;text-decoration:none}
 #fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;display:none}
 .hv{position:absolute;inset:0;background:linear-gradient(270deg,rgba(17,12,7,.82) 0%,rgba(17,12,7,.45) 38%,transparent 65%);pointer-events:none}
 .panels{position:absolute;right:max(24px,6vw);top:50%;transform:translateY(-50%);width:min(560px,calc(100% - 48px));pointer-events:none}
@@ -78,10 +86,10 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .hint b{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);display:block;animation:hn 1.6s infinite}
 @keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:700px){.dots{display:none}.hv{background:linear-gradient(0deg,rgba(17,12,7,.9),rgba(17,12,7,.2) 70%)}.panels{top:auto;bottom:90px;transform:none}.pn{top:auto;bottom:0;transform:none}}
+@media(max-width:700px){.dots,.hud{display:none}.hv{background:linear-gradient(0deg,rgba(17,12,7,.9),rgba(17,12,7,.2) 70%)}.panels{top:auto;bottom:90px;transform:none}.pn{top:auto;bottom:0;transform:none}}
 </style>
 <section id="hero">
-  <canvas id="gl"></canvas>
+  <canvas id="gl"></canvas><canvas id="glow"></canvas>
   <img id="fallback" src="img/hero.jpg" alt="">
   <div class="hv"></div>
   <div class="panels">
@@ -90,6 +98,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
     <div class="pn"><div class="eyebrow">02 · التراخيص والإشراف</div><h3>نرخّص ونشرف <em>على كل طابق</em></h3><p>استخراج الرخص، وإشراف ميداني، وإدارة مشروع تمشي في موعدها.</p></div>
     <div class="pn"><div class="eyebrow">03 · السلامة والصيانة</div><h3>نسلّم مبنى <em>آمنًا</em></h3><p>أمن وسلامة وتشغيل وصيانة، ودراسات مرورية وهيدرولوجية تسبق كل قرار.</p></div>
   </div>
+  <div class="hud"><span>الطابق</span><b id="hf">01</b><i>/ 06</i><div class="hb"><u id="hbar"></u></div></div>
   <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="hint"><span>انزل لتدخل المبنى</span><b></b></div>
 </section>
@@ -388,23 +397,65 @@ try{
   for(var k=0;k<pn;k++){var r=6+Math.random()*16,th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1);pp[k*3]=r*Math.sin(ph)*Math.cos(th);pp[k*3+1]=Math.abs(r*Math.cos(ph))*.8+.3;pp[k*3+2]=r*Math.sin(ph)*Math.sin(th)}
   pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
   var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xF0CF7A,size:.06,transparent:true,opacity:.75}));scene.add(pts);
+
+  scene.fog=new THREE.FogExp2(0x120d08,.022);
+  var ADD=THREE.AdditiveBlending,seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var cp=[];function eb(x,z,w,d,h){var x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2,P=[[x0,0,z0],[x1,0,z0],[x1,0,z1],[x0,0,z1],[x0,h,z0],[x1,h,z0],[x1,h,z1],[x0,h,z1]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(function(e){cp.push.apply(cp,P[e[0]]);cp.push.apply(cp,P[e[1]])})}
+  for(var c=0;c<80;c++){var ca=rnd()*6.283,cr=11+rnd()*22;eb(Math.cos(ca)*cr,Math.sin(ca)*cr,1.2+rnd()*2.2,1.2+rnd()*2.2,1.5+Math.pow(rnd(),2)*12)}
+  var cgm=new THREE.BufferGeometry();cgm.setAttribute('position',new THREE.Float32BufferAttribute(cp,3));
+  var city=new THREE.LineSegments(cgm,new THREE.LineBasicMaterial({color:GOLD,transparent:true,opacity:.24}));city.scale.y=.0001;scene.add(city);
+  /* windows that light up once the building is complete */
+  var WI=[],WB=[],wd=new THREE.Object3D();
+  for(var fi=0;fi<N;fi++){
+    for(var j=0;j<6;j++){[1,-1].forEach(function(sg){WI.push({x:-2.5+j,y:fi*H+H*.55,z:sg*2.22,r:sg>0?0:Math.PI,f:fi})})}
+    for(var j2=0;j2<4;j2++){[1,-1].forEach(function(sg){WI.push({x:sg*3.02,y:fi*H+H*.55,z:-1.5+j2,r:sg*Math.PI/2,f:fi})})}
+  }
+  var wm=new THREE.InstancedMesh(new THREE.PlaneGeometry(.58,.52),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:ADD,depthWrite:false,side:THREE.DoubleSide}),WI.length);
+  WI.forEach(function(w,k){wd.position.set(w.x,w.y,w.z);wd.rotation.set(0,w.r,0);wd.updateMatrix();wm.setMatrixAt(k,wd.matrix);WB.push(rnd()<.2?0:.45+.55*rnd());wm.setColorAt(k,new THREE.Color(0,0,0))});
+  wm.visible=false;building.add(wm);var litPrev=-1,wc=new THREE.Color();
+  /* scan ring that climbs with construction */
+  var scan=new THREE.Group(),sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.Float32BufferAttribute([-3.1,0,-2.3,3.1,0,-2.3,3.1,0,2.3,-3.1,0,2.3],3));
+  var sm=new THREE.LineBasicMaterial({color:0xFFE9A8,transparent:true,opacity:1,blending:ADD});
+  scan.add(new THREE.LineLoop(sgeo,sm));
+  var sp2=new THREE.Mesh(new THREE.PlaneGeometry(6.2,4.6).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.16,blending:ADD,depthWrite:false,side:THREE.DoubleSide}));scan.add(sp2);scene.add(scan);
+  /* pulse rings on the ground */
+  var rings=[0,1,2].map(function(k){var m=new THREE.Mesh(new THREE.RingGeometry(.985,1,120).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xF0CF7A,transparent:true,opacity:0,blending:ADD,depthWrite:false,side:THREE.DoubleSide}));m.position.y=.03;scene.add(m);return m});
+  var gcv=document.getElementById('glow'),gctx=gcv.getContext('2d'),mx=0,my=0,mxs=0,mys=0,t0=null,hf=document.getElementById('hf'),hbar=document.getElementById('hbar'),hfPrev=0;
+  document.getElementById('hero').addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
   var hero=document.getElementById('hero'),visible=true;
-  function size(){var w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam.userData.narrow=w<700}
+  function size(){var w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);gcv.width=Math.ceil(w/5);gcv.height=Math.ceil(h/5);cam.aspect=w/h;cam.updateProjectionMatrix();cam.userData.narrow=w<700}
   size();window.addEventListener('resize',size);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting},{rootMargin:'200px'}).observe(hero);
   var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
   function draw(time){
     if(!visible)return;
+    if(t0===null)t0=time;
+    var it=calm?1:Math.min(1,(time-t0)/3000),ie=1-Math.pow(1-it,3);
     var p=S.p,e=ease(Math.min(1,Math.max(0,p)));
     var shown=Math.min(N,1+p*N*1.1);
     floors.forEach(function(f,i){var v=Math.min(1,Math.max(0,shown-i));f.visible=v>.001;f.scale.y=Math.max(v,.0001)});
     roof.visible=shown>=N;
+    city.scale.y=Math.max(.0001,ie);
+    /* windows light up floor by floor near the end */
+    var litF=Math.min(1,Math.max(0,(p-.6)/.38)),lk=Math.round(litF*200);
+    wm.visible=litF>0;
+    if(lk!==litPrev){litPrev=lk;WI.forEach(function(w,k){var L=Math.min(1,Math.max(0,litF*(N+1.2)-w.f))*WB[k];wc.setRGB(L*.62,L*.46,L*.22);wm.setColorAt(k,wc)});wm.instanceColor.needsUpdate=true;
+      mFill.opacity=.045+litF*.1;mFaint.opacity=.22-litF*.1}
+    /* scan ring */
+    var sc=p>.003&&p<.985;scan.visible=sc;scan.position.y=Math.min(N,shown)*H;sm.opacity=.4+.6*Math.abs(Math.sin(time*.004));
+    /* pulse rings */
+    rings.forEach(function(m,k){var t=((time*.00016)+k/3)%1;m.scale.setScalar(3.6+t*24);m.material.opacity=(1-t)*(1-t)*.55*ie})
+    /* hud */
+    var fl=Math.min(N,Math.max(1,Math.ceil(shown-.02)));if(fl!==hfPrev){hfPrev=fl;hf.textContent='0'+fl}
+    hbar.style.transform='scaleX('+Math.min(1,p)+')';
     jib.rotation.y=time*.00012+p*1.2;
-    var nar=cam.userData.narrow,r=(nar?22:17)-(nar?13:11)*e,h=8.2-6*e,th=.8-1.55*e+time*.00003;
+    mxs+=(mx-mxs)*.05;mys+=(my-mys)*.05;
+    var nar=cam.userData.narrow,r=(nar?22:17)-(nar?13:10)*e+(1-ie)*10,h=8.2-6*e+(1-ie)*6+(nar?0:-mys*.7),th=.8-1.55*e+time*.00003+(1-ie)*1.1+(nar?0:mxs*.22);
     cam.position.set(Math.sin(th)*r,h,Math.cos(th)*r);
     cam.lookAt(nar?0:-1.4,1.4+2.4*e,0);
     pts.rotation.y=time*.00002;
     renderer.render(scene,cam);
+    gctx.clearRect(0,0,gcv.width,gcv.height);gctx.drawImage(cv,0,0,gcv.width,gcv.height);
   }
   gl=draw;
 }catch(err){gl=null;var fb=document.getElementById('fallback');if(fb)fb.style.display='block';var c=document.getElementById('gl');if(c)c.style.display='none'}
@@ -422,6 +473,7 @@ if(hasGS&&!calm){
   });
   tl.to('.hint',{opacity:0,duration:.3},.2);
 
+  gsap.from('.pn:first-child h1,.pn:first-child p,.pn:first-child .btns',{y:50,opacity:0,duration:1.2,stagger:.16,delay:.6,ease:'power3.out'});
   if(!calm)gsap.from('#nav',{y:-90,duration:1.1,delay:.3,ease:'back.out(1.4)'});
   document.querySelectorAll('[data-go]').forEach(function(a){var id=a.getAttribute('data-go');if(!a.closest('#menu')||id==='hero')return;ScrollTrigger.create({trigger:'#'+id,start:'top 55%',end:'bottom 55%',onToggle:function(s){a.classList.toggle('on',s.isActive)}})});
 
