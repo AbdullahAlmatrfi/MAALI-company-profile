@@ -516,12 +516,12 @@ try{
     fr++;
     var it=calm?1:Math.min(1,(time-t0)/3000),ie=1-Math.pow(1-it,3);
     var p=S.p,e=ease(Math.min(1,Math.max(0,p)));
-    var shown=Math.min(N,1+p*N*1.1);
+    var shown=Math.min(N,1+Math.min(1,p/.88)*(N-1));
     floors.forEach(function(f,i){var v=Math.min(1,Math.max(0,shown-i));f.visible=v>.001;f.scale.y=Math.max(v,.0001)});
     roof.visible=shown>=N;
     city.scale.y=Math.max(.0001,ie);
     /* windows light up floor by floor near the end */
-    var litF=Math.min(1,Math.max(0,(p-.6)/.38)),lk=Math.round(litF*200),fl=false;
+    var litF=Math.min(1,Math.max(0,(p-.52)/.44)),lk=Math.round(litF*200),fl=false;
     for(var q=0;q<N;q++){if(flashF[q]>.01){flashF[q]*=.93;fl=true}else flashF[q]=0}
     wm.visible=litF>0||fl;
     if(lk!==litPrev||fl){litPrev=lk;WI.forEach(function(w,k){var L=Math.min(1,Math.max(0,litF*(N+1.2)-w.f))*WB[k],ff=flashF[w.f];wc.setRGB(L*.62+ff*.9,L*.46+ff*.75,L*.22+ff*.4);wm.setColorAt(k,wc)});wm.instanceColor.needsUpdate=true;
@@ -567,7 +567,7 @@ if(gl){if(hasGS)gsap.ticker.add(function(){gl(performance.now())});else (functio
 if(hasGS&&!calm){
   var panels=gsap.utils.toArray('.pn'),dots=gsap.utils.toArray('.dots i');
   gsap.set(panels.slice(1),{opacity:0,y:40});
-  var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=720%',pin:true,scrub:1.2,anticipatePin:1,onUpdate:function(s){var i=Math.min(3,Math.floor(s.progress*4));dots.forEach(function(d,j){d.classList.toggle('on',j===i)})}}});
+  var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=620%',pin:true,scrub:.6,anticipatePin:1,onUpdate:function(s){var i=Math.min(3,Math.floor(s.progress*4));dots.forEach(function(d,j){d.classList.toggle('on',j===i)})}}});
   tl.to(S,{p:1,duration:4,ease:'none'},0);
   panels.forEach(function(el,i){
     if(i>0)tl.to(el,{opacity:1,y:0,duration:.4},i-.35);
