@@ -71,7 +71,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .hud i{font-style:normal;direction:ltr}
 .hud .hb{flex:0 0 100%;height:2px;background:rgba(243,233,210,.15);margin-top:8px;border-radius:2px;overflow:hidden}
 .hud u{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;text-decoration:none}
-#tip{position:fixed;z-index:60;pointer-events:none;left:50%;bottom:120px;transform:translateX(-50%) translateY(8px);background:rgba(17,12,7,.82);backdrop-filter:blur(10px);border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:16px;padding:8px 20px;border-radius:999px;opacity:0;transition:opacity .25s,transform .35s}
+#tip{position:fixed;z-index:60;pointer-events:none;left:50%;bottom:148px;transform:translateX(-50%) translateY(8px);background:rgba(17,12,7,.82);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--cream);font-weight:500;font-size:14px;padding:6px 18px;border-radius:999px;opacity:0;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 #tip.on{opacity:1;transform:translateX(-50%)}
 #ihint{position:absolute;z-index:6;left:50%;bottom:92px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:14px;color:var(--cream);background:rgba(17,12,7,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:6px 18px;transition:opacity .5s;pointer-events:none;white-space:nowrap}
 #ihint i{width:9px;height:9px;border-radius:50%;background:var(--gold2);animation:ip 1.4s ease-out infinite}
@@ -463,7 +463,7 @@ try{
   var hero=document.getElementById('hero'),visible=true;
 
   /* ---------- interaction: hover + click on objects in the scene ---------- */
-  var RC=new THREE.Raycaster(),V2=new THREE.Vector2(),hitL=[],flashF=[0,0,0,0,0,0],jibK={v:0},ptr={x:0,y:0,on:false,dirty:false},hover=null,hlA=0,hlT=0,hlBoost=0,hlTarget=null;
+  var RC=new THREE.Raycaster(),V2=new THREE.Vector2(),hitL=[],flashF=[0,0,0,0,0,0],jibK={v:0},ptr={x:0,y:0,on:false,dirty:false},hover=null,hlA=0,hlT=0,hlBoost=0,hlTarget=null,hlCur=null;
   var FL=['التصميم المعماري','التصميم الإنشائي','التصميم الداخلي','الإشراف على التنفيذ','استخراج الرخص','الدراسات والسلامة'];
   var hitMat=new THREE.MeshBasicMaterial({visible:false});
   floors.forEach(function(f,i){var m=f.children[f.children.length-1];m.userData={t:'floor',i:i};hitL.push(m)});
@@ -539,8 +539,8 @@ try{
     /* interaction updates */
     if(ptr.dirty&&ptr.on&&time-(ptr.t||0)>140){ptr.t=time;ptr.dirty=false;var ph=pick(ptr.x,ptr.y),pu=ph&&ph.u,hu=hover&&hover.u;if(!pu&&hu||pu&&!hu||pu&&hu&&(pu.t!==hu.t||pu.i!==hu.i||pu.k!==hu.k))setHover(ph);else hover=ph}
     if(hover&&hover.u.t==='floor'){var hf2=floors[hover.u.i];hlTarget.y=hf2.position.y+H*.5*hf2.scale.y}
-    hlBoost*=.9;hlA+=(hlT-hlA)*.09;
-    if(hlTarget){hlG.position.set(hlTarget.x,hlTarget.y,hlTarget.z);var br=1+.012*Math.sin(time*.012)+hlBoost*.06;hlG.scale.set(hlTarget.w*br,Math.max(.01,hlTarget.h)*br,hlTarget.d*br)}
+    hlBoost*=.9;hlA+=(hlT-hlA)*.07;
+    if(hlTarget){if(!hlCur||hlA<.02)hlCur=Object.assign({},hlTarget);else for(var kk in hlTarget)hlCur[kk]+=(hlTarget[kk]-hlCur[kk])*.14;hlG.position.set(hlCur.x,hlCur.y,hlCur.z);hlG.scale.set(hlCur.w,Math.max(.01,hlCur.h),hlCur.d)}
     hlL.material.opacity=Math.min(1,hlA*(.16+hlBoost*.1));hlF.material.opacity=Math.min(.15,hlA*(.015+hlBoost*.04));hlG.visible=hlA>.01;
     var ds=Math.min(.05,dt/1000);
     for(var bq=0;bq<BN;bq++){if(blife[bq]>0){var bi=bq*3;bvel[bi+1]-=7*ds;bpos[bi]+=bvel[bi]*ds;bpos[bi+1]+=bvel[bi+1]*ds;bpos[bi+2]+=bvel[bi+2]*ds;blife[bq]-=ds*.9;if(blife[bq]<=0||bpos[bi+1]<0){blife[bq]=0;bpos[bi+1]=-100}}}
