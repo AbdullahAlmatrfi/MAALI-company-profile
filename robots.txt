@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdullahalmatrfi.github.io/MAALI-company-profile/sitemap.xml
