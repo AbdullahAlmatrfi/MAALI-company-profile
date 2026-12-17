@@ -59,7 +59,8 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </header>
 
 <style>
-#hero{height:100vh;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2a1f10 0%,var(--bg) 65%)}
+#heroWrap{height:720vh;position:relative}
+#hero{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2a1f10 0%,var(--bg) 65%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.42;transform:translateZ(0)}
 #gl{transform:translateZ(0)}
@@ -96,7 +97,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:700px){.dots,.hud{display:none}.hv{background:linear-gradient(0deg,rgba(17,12,7,.9),rgba(17,12,7,.2) 70%)}.panels{top:auto;bottom:90px;transform:none}.pn{top:auto;bottom:0;transform:none}}
 </style>
-<section id="hero">
+<div id="heroWrap"><section id="hero">
   <canvas id="gl"></canvas><canvas id="glow"></canvas>
   <img id="fallback" src="img/hero.jpg" alt="">
   <div class="hv"></div>
@@ -111,7 +112,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
   <div class="hud"><span>الطابق</span><b id="hf">01</b><i>/ 06</i><div class="hb"><u id="hbar"></u></div></div>
   <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="hint"><span>انزل لتدخل المبنى</span><b></b></div>
-</section>
+</section></div>
 
 <style>
 #stats{padding:90px 0 30px}
@@ -567,7 +568,7 @@ if(gl){if(hasGS)gsap.ticker.add(function(){gl(performance.now())});else (functio
 if(hasGS&&!calm){
   var panels=gsap.utils.toArray('.pn'),dots=gsap.utils.toArray('.dots i');
   gsap.set(panels.slice(1),{opacity:0,y:40});
-  var tl=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=620%',pin:true,scrub:.6,anticipatePin:1,onUpdate:function(s){var i=Math.min(3,Math.floor(s.progress*4));dots.forEach(function(d,j){d.classList.toggle('on',j===i)})}}});
+  var tl=gsap.timeline({scrollTrigger:{trigger:'#heroWrap',start:'top top',end:'bottom bottom',scrub:.6,invalidateOnRefresh:true,onUpdate:function(s){var i=Math.min(3,Math.floor(s.progress*4));dots.forEach(function(d,j){d.classList.toggle('on',j===i)})}}});
   tl.to(S,{p:1,duration:4,ease:'none'},0);
   panels.forEach(function(el,i){
     if(i>0)tl.to(el,{opacity:1,y:0,duration:.4},i-.35);
@@ -595,7 +596,7 @@ if(hasGS&&!calm){
 }else{
   
   document.querySelectorAll('.pn').forEach(function(p,i){p.style.position=i?'relative':'relative';p.style.opacity=1;p.style.transform='none';p.style.marginBottom='30px'});
-  document.getElementById('hero').style.height='auto';document.getElementById('hero').style.minHeight='100vh';
+  document.getElementById('heroWrap').style.height='auto';document.getElementById('hero').style.position='relative';document.getElementById('hero').style.height='auto';document.getElementById('hero').style.minHeight='100vh';
 }
 
 /* contact: magnetic buttons, fill-on-hover, download micro-animation (GSAP) */
