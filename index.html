@@ -128,7 +128,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 
 <style>
 #stats{padding:90px 0 30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{padding:18px 10px;text-align:center}
 .stat+.stat{border-right:1px solid var(--line)}
 .stat b{display:block;font-size:clamp(44px,6vw,72px);font-weight:800;color:var(--gold);line-height:1.1}
@@ -138,10 +138,11 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <style>
 /* stronger look: stats, paths, contact */
 #stats{padding:120px 0 50px}
-.stat b{font-size:clamp(66px,10.5vw,150px);letter-spacing:-2px;background:linear-gradient(180deg,#FFEBB0 0%,#D4A93C 55%,#8a6a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b.pl{direction:ltr;unicode-bidi:isolate}.stat b.pl::after{content:"+"}
+.stat b{font-size:clamp(48px,7.6vw,118px);letter-spacing:-2px;background:linear-gradient(180deg,#FFEBB0 0%,#D4A93C 55%,#8a6a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .since{text-align:center;color:var(--mute);font-size:clamp(14px,1.3vw,17px);margin-top:26px;letter-spacing:.3px}
 .stat span{display:block;margin-top:6px;font-size:clamp(14px,1.4vw,19px)}
-@media(max-width:600px){.stat b{font-size:46px}}
+@media(max-width:600px){.stat b{font-size:46px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-right:0}}
 #paths{padding:90px 0}
 .path{position:relative;overflow:hidden;min-height:430px;padding:0;justify-content:flex-end;background:#120d07!important;isolation:isolate}
 .path .pi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.55) saturate(.85);transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .6s}
@@ -163,6 +164,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @media(prefers-reduced-motion:reduce){#sec-contact::before{animation:none}}
 </style>
 <section id="stats"><div class="wrap stats">
+  <div class="stat"><b class="pl" data-n="150">150</b><span>مشروعًا بخبرة فريقنا</span></div>
   <div class="stat"><b data-n="4">4</b><span>شهادات من الهيئة العامة للعقار</span></div>
   <div class="stat"><b data-n="10">10</b><span>خدمات هندسية</span></div>
   <div class="stat"><b data-n="31">31</b><span>عضوًا في الفريق</span></div>
@@ -231,6 +233,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .work figcaption i{font-style:normal;font-size:13px;color:#1b140b;background:var(--gold2);border-radius:999px;padding:3px 14px;opacity:0;transform:translateY(8px);transition:.4s}
 .work:hover figcaption i,.work:focus-visible figcaption i{opacity:1;transform:none}
 .work .k{position:absolute;z-index:2;top:16px;right:16px;background:rgba(17,12,7,.72);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--gold2)}
+.notable{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:26px max(24px,6vw) 0}.notable span{color:var(--mute);margin-left:6px}.notable b{font-weight:600;font-size:15px;border:1px solid var(--line);border-radius:999px;padding:6px 18px;background:rgba(10,7,4,.5)}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(8,6,3,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:30px}
 #lb.on{display:flex}
 #lb img{max-width:min(1100px,92vw);max-height:76vh;border-radius:20px;border:1px solid var(--line);object-fit:contain}
@@ -242,6 +245,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <section id="sec-works">
   <div class="head"><div class="eyebrow">أعمالنا</div><h2>من التصميم إلى الواقع</h2></div>
   <div class="track" id="track"><figure class="work g1" tabindex="0" data-i="0"><img src="img/villa.jpg" alt="واجهة فيلا" loading="lazy"><span class="k">فلل</span><figcaption><b>واجهة فيلا</b><i>عرض</i></figcaption></figure><figure class="work g3" tabindex="0" data-i="1"><img src="img/structure.jpg" alt="المخططات الإنشائية" loading="lazy"><span class="k">إنشائي</span><figcaption><b>المخططات الإنشائية</b><i>عرض</i></figcaption></figure><figure class="work g3" tabindex="0" data-i="2"><img src="img/gym_a.jpg" alt="النادي: الممر" loading="lazy"><span class="k">داخلي</span><figcaption><b>النادي: الممر</b><i>عرض</i></figcaption></figure><figure class="work g1" tabindex="0" data-i="3"><img src="img/mall.jpg" alt="واجهة الروضة مول" loading="lazy"><span class="k">تجاري</span><figcaption><b>واجهة الروضة مول</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="4"><img src="img/safety.jpg" alt="السلامة من الحريق" loading="lazy"><span class="k">سلامة</span><figcaption><b>السلامة من الحريق</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="5"><img src="img/cafe.jpg" alt="مقهى" loading="lazy"><span class="k">داخلي</span><figcaption><b>مقهى</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="6"><img src="img/dental.jpg" alt="عيادة أسنان" loading="lazy"><span class="k">داخلي</span><figcaption><b>عيادة أسنان</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="7"><img src="img/gym_b.jpg" alt="النادي: التمارين" loading="lazy"><span class="k">داخلي</span><figcaption><b>النادي: التمارين</b><i>عرض</i></figcaption></figure></div>
+  <div class="notable"><span>من مشاريعنا</span><b>مول الروضة</b><b>مول الكعكي</b><b>مول جدة</b><b>مجمع معالي للعيادات</b></div>
 </section>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="إغلاق">✕</button><button class="pv2" aria-label="السابق">›</button><img alt=""><p></p><button class="nx" aria-label="التالي">‹</button></div>
 
