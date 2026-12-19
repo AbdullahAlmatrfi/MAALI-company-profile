@@ -138,7 +138,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <style>
 /* stronger look: stats, paths, contact */
 #stats{padding:120px 0 50px}
-.stat b.pl{direction:ltr;unicode-bidi:isolate}.stat b.pl::after{content:"+"}
+.stat{position:relative}.stat .mo{position:absolute;left:0;right:0;top:-18px;text-align:center;font-style:normal;font-size:17px;font-weight:500;color:var(--gold2)}
 .stat b{font-size:clamp(48px,7.6vw,118px);letter-spacing:-2px;background:linear-gradient(180deg,#FFEBB0 0%,#D4A93C 55%,#8a6a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .since{text-align:center;color:var(--mute);font-size:clamp(14px,1.3vw,17px);margin-top:26px;letter-spacing:.3px}
 .stat span{display:block;margin-top:6px;font-size:clamp(14px,1.4vw,19px)}
@@ -164,7 +164,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @media(prefers-reduced-motion:reduce){#sec-contact::before{animation:none}}
 </style>
 <section id="stats"><div class="wrap stats">
-  <div class="stat"><b class="pl" data-n="150">150</b><span>مشروعًا بخبرة فريقنا</span></div>
+  <div class="stat"><em class="mo">أكثر من</em><b data-n="150">150</b><span>مشروعًا بخبرة فريقنا</span></div>
   <div class="stat"><b data-n="4">4</b><span>شهادات من الهيئة العامة للعقار</span></div>
   <div class="stat"><b data-n="10">10</b><span>خدمات هندسية</span></div>
   <div class="stat"><b data-n="31">31</b><span>عضوًا في الفريق</span></div>
