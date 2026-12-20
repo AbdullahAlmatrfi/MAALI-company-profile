@@ -30,6 +30,11 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 section{position:relative}
 h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-bottom:12px}
+.sym{position:absolute;z-index:4;pointer-events:none;height:clamp(150px,30vh,260px);width:auto;left:83.333%;top:29%;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 18px rgba(0,0,0,.35));transition:opacity .3s}
+.sy-l{display:none}
+html[data-theme=light] .sy-d{display:none}html[data-theme=light] .sy-l{display:block;filter:none}
+@media(min-width:701px){#hero .pn:first-child{margin-top:90px}}
+@media(max-width:700px){.sym{left:50%;top:24%;height:clamp(120px,24vh,200px)}}
 .eyebrow{color:var(--gold);font-weight:500;font-size:15px;letter-spacing:.4px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
 .lead{color:var(--mute);max-width:620px}
@@ -41,6 +46,28 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .w{display:inline-block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="theme-css">
+#thm{background:none;border:0;font-family:inherit;cursor:pointer}
+#thm .sun{display:none}
+html[data-theme=light] #thm .sun{display:block}html[data-theme=light] #thm .moon{display:none}
+html[data-theme=light]{--bg:#F8F2E4;--bg2:#EFE6D0;--card:#FFFDF7;--cream:#231F1A;--mute:#6A645A;--gold:#2B2823;--gold2:#3E3A33;--line:rgba(43,40,35,.2)}
+html:not([data-theme=light]) #hero,html:not([data-theme=light]) #ihint,#nav,.path,.ap,.dlpanel,#lb,#plb,#tip,.k{color:#F3E9D2;--gold:#D4A93C;--bg:#110C07;--bg2:#19130C;--card:#1E1710;--cream:#F3E9D2;--mute:#B7A88A;--gold2:#F0CF7A;--line:rgba(212,169,60,.22)}
+html[data-theme=light] #hero{background:radial-gradient(ellipse at 30% 40%,#FFFBF0 0%,#EFE5CC 70%)}html[data-theme=light] #glow{display:none}html[data-theme=light] .pn h1,html[data-theme=light] .pn h3{text-shadow:none}html[data-theme=light] .pn h1 em,html[data-theme=light] .pn h3 em{background-image:none;color:#4A4640;-webkit-text-fill-color:#4A4640}html[data-theme=light] #hero .eyebrow{color:#4A4640}html[data-theme=light] #hero .eyebrow::before{background:#4A4640}html[data-theme=light] .hud b,html[data-theme=light] #ihint i{color:#2B2823;background:none}html[data-theme=light] #ihint i{background:#B8860B}html[data-theme=light] .hud u{background:#2B2823}html[data-theme=light] .hud .hb{background:rgba(43,40,35,.15)}html[data-theme=light] .dots i{background:rgba(43,40,35,.25)}html[data-theme=light] .dots i.on{background:#2B2823}html[data-theme=light] .hv{background:linear-gradient(270deg,rgba(248,242,228,.9) 0%,rgba(248,242,228,.5) 38%,transparent 65%)}html[data-theme=light] #ihint{background:rgba(255,253,247,.85)}
+html[data-theme=light] .btn:not(.ghost),html[data-theme=light] .pill:not(.alt){color:#F8F2E4}
+html[data-theme=light] .pill i{background:#F8F2E4;color:#2B2823}
+html[data-theme=light] .pill:hover{box-shadow:0 18px 40px rgba(43,40,35,.25)}
+html[data-theme=light] .pill.alt:hover,html[data-theme=light] .btn.ghost:hover{background:rgba(43,40,35,.08);box-shadow:none}
+html[data-theme=light] .stat b{background:linear-gradient(180deg,#6A645A 0%,#2B2823 55%,#161411 100%);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] #hero .btn:not(.ghost){color:#F8F2E4}
+html[data-theme=light] #ihint i{background:#2B2823}
+html[data-theme=light] .dlpanel,html[data-theme=light] .dlpanel *{--gold:#D4A93C}
+html[data-theme=light] .cd{background:linear-gradient(160deg,rgba(212,169,60,.10),rgba(212,169,60,0) 55%),var(--card)}
+html[data-theme=light] .btn.ghost{background:rgba(42,30,15,.04)}
+html[data-theme=light] .dlb{background:rgba(43,40,35,.06);border-color:rgba(43,40,35,.3)}
+html[data-theme=light] .stat b{filter:none}
+html[data-theme=light] #sec-works,html[data-theme=light] #sec-trust{box-shadow:none}
+</style>
+<script>try{var t=localStorage.getItem("maale-theme");if(t==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
 </head>
 <body>
 
@@ -65,7 +92,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 </style>
 <header id="nav">
   <a class="lg2" href="#hero" data-go="hero"><img src="img/logo-dark.png" alt="شعار شركة معالي"></a>
-  <ul id="menu"><li><a class="di" href="#sec-services" data-go="sec-services" aria-label="الخدمات"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span>الخدمات</span></a></li><li><a class="di" href="#sec-works" data-go="sec-works" aria-label="الأعمال"><svg viewBox="0 0 24 24"><path d="M4 21V5l9-2v18"/><path d="M13 9h7v12"/><path d="M8 8h1M8 12h1M8 16h1M16.5 13h.01M16.5 17h.01"/></svg><span>الأعمال</span></a></li><li><a class="di" href="#sec-trust" data-go="sec-trust" aria-label="الاعتمادات"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>الاعتمادات</span></a></li><li><a class="di ct" href="#sec-contact" data-go="sec-contact" aria-label="اطلب استشارة"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>اطلب استشارة</span></a></li></ul>
+  <ul id="menu"><li><a class="di" href="#sec-about" data-go="sec-about" aria-label="من نحن"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></svg><span>من نحن</span></a></li><li><a class="di" href="#sec-services" data-go="sec-services" aria-label="الخدمات"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span>الخدمات</span></a></li><li><a class="di" href="#sec-works" data-go="sec-works" aria-label="الأعمال"><svg viewBox="0 0 24 24"><path d="M4 21V5l9-2v18"/><path d="M13 9h7v12"/><path d="M8 8h1M8 12h1M8 16h1M16.5 13h.01M16.5 17h.01"/></svg><span>الأعمال</span></a></li><li><a class="di" href="#sec-trust" data-go="sec-trust" aria-label="الاعتمادات"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>الاعتمادات</span></a></li><li><button class="di" id="thm" type="button" aria-label="تبديل الوضع الفاتح والداكن"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>الوضع</span></button></li><li><a class="di ct" href="#sec-contact" data-go="sec-contact" aria-label="اطلب استشارة"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><span>اطلب استشارة</span></a></li></ul>
 </header>
 
 <style>
@@ -109,7 +136,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:700px){.dots,.hud{display:none}.hv{background:linear-gradient(0deg,rgba(17,12,7,.9),rgba(17,12,7,.2) 70%)}.panels{top:auto;bottom:90px;transform:none}.pn{top:auto;bottom:0;transform:none}}
 </style>
-<div id="heroWrap"><section id="hero">
+<div id="heroWrap"><section id="hero"><img class="sym sy-d" src="img/symbol-light.png" alt="رمز شركة معالي" width="60" height="98"><img class="sym sy-l" src="img/symbol-dark.png" alt="" aria-hidden="true" width="60" height="98">
   <canvas id="gl"></canvas><canvas id="glow"></canvas>
   <img id="fallback" src="img/hero.webp" alt="">
   <div class="hv"></div>
@@ -163,6 +190,65 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 #sec-contact .lead{font-size:clamp(17px,1.8vw,22px)}
 @media(prefers-reduced-motion:reduce){#sec-contact::before{animation:none}}
 </style>
+<style>
+#sec-about{padding-block:clamp(70px,9vw,120px) clamp(30px,5vw,60px)}
+#sec-about .hd{margin-bottom:clamp(26px,4vw,44px)}
+.ab1{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(28px,4vw,52px);overflow:hidden}
+.ab1::before{content:"";position:absolute;inset-block:0;right:0;width:5px;background:linear-gradient(180deg,var(--gold),transparent)}
+.ab1 p{font-size:clamp(18px,1.7vw,22px);line-height:2.05;max-width:900px}
+.vm .ic svg,.pil svg{fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc{list-style:none;display:flex;justify-content:space-between;position:relative;margin:34px 0 0;padding:0;gap:8px}
+.svc::before{content:"";position:absolute;top:19px;right:6%;left:6%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
+.svc li{position:relative;flex:1;text-align:center;font-weight:700;font-size:clamp(14px,1.4vw,17px)}
+.svc i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 12px;border-radius:50%;background:var(--card);border:1px solid var(--gold);color:var(--gold);font-style:normal;font-size:15px;font-weight:800;position:relative}
+@media(max-width:560px){.svc{flex-direction:column;gap:14px;align-items:stretch}.svc::before{top:19px;bottom:19px;left:auto;right:18px;width:1px;height:auto;background:linear-gradient(180deg,transparent,var(--gold),transparent)}.svc li{display:flex;align-items:center;gap:14px;text-align:right}.svc i{margin:0}}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.vm>div{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,3.4vw,44px);transition:transform .3s,border-color .3s}
+.vm>div:hover{transform:translateY(-4px);border-color:var(--gold)}
+.vm .n{position:absolute;left:18px;top:-10px;font-size:130px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none}
+.vm .ic{width:54px;height:54px;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:18px;background:var(--bg)}
+.vm .ic svg{width:28px;height:28px}
+.vm small{display:block;color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:600;direction:ltr;text-align:right;margin-bottom:6px}
+.vm h3{font-size:clamp(26px,3vw,36px);font-weight:800;margin-bottom:14px}
+.vm p{font-size:clamp(16px,1.4vw,19px);line-height:2;opacity:.92}
+#sec-2030{padding-block:clamp(20px,4vw,50px) clamp(50px,7vw,90px)}
+.y3{position:relative;overflow:hidden;border-radius:32px;padding:clamp(30px,5vw,64px);background:#120d07;color:#F4ECDC;isolation:isolate;border:1px solid rgba(214,177,96,.35)}
+.y3::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/villa.webp) center/cover;opacity:.28}
+.y3::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,rgba(18,13,7,.96) 25%,rgba(18,13,7,.7))}
+.y3 .eyebrow{color:#D6B160;direction:ltr;justify-content:flex-end}
+.y3 h2{color:#F4ECDC;font-size:clamp(34px,5vw,64px)}
+.y3 h2 em{font-style:normal;color:#D6B160}
+.y3 p.t{font-size:clamp(17px,1.6vw,21px);line-height:2;max-width:760px;color:#E6DCC6}
+.pil{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:32px 0 22px}
+.pil div{background:rgba(255,255,255,.06);border:1px solid rgba(214,177,96,.3);backdrop-filter:blur(6px);border-radius:18px;padding:20px 8px 16px;text-align:center;transition:transform .3s,background .3s}
+.pil div:hover{transform:translateY(-5px);background:rgba(214,177,96,.14)}
+.pil svg{width:32px;height:32px;margin-bottom:10px;stroke:#D6B160}
+.pil b{display:block;font-size:15px;line-height:1.5;color:#F4ECDC}
+.pil small{display:block;color:#B9AB8F;font-size:11px;direction:ltr;margin-top:3px}
+.vals{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(214,177,96,.3);padding-top:20px}
+.vals span{padding:7px 16px;border-radius:99px;border:1px solid rgba(214,177,96,.4);font-size:13px;font-weight:600;color:#D6B160;direction:ltr;letter-spacing:.5px}
+@media(max-width:860px){.vm{grid-template-columns:1fr}.pil{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.pil{grid-template-columns:repeat(2,1fr)}.vm .n{font-size:90px}}
+html[data-theme=light] .y3{box-shadow:0 24px 60px -30px rgba(0,0,0,.5)}
+</style>
+<div id="sec-about"><div class="wrap">
+<div id="sec-intro"><div class="hd"><div class="eyebrow">عن معالي</div><h2>من نحن</h2></div>
+<div class="ab1"><p>تقدم معالي للاستشارات الهندسية خدمات هندسية متكاملة تشمل التصميم، والتنفيذ، والإشراف، والدراسات الهندسية، وإدارة المشاريع. ومن خلال الجمع بين الخبرات المحلية والمعايير المهنية العالمية، تعمل الشركة على تطوير حلول مصممة خصيصًا لتلبية متطلبات كل مشروع، مع الحفاظ على تركيز قوي على الدقة والجودة وتحقيق تطلعات العملاء في جميع مراحل المشروع.</p><ol class="svc"><li><i>1</i><span>التصميم</span></li><li><i>2</i><span>التنفيذ</span></li><li><i>3</i><span>الإشراف</span></li><li><i>4</i><span>الدراسات الهندسية</span></li><li><i>5</i><span>إدارة المشاريع</span></li></ol></div></div>
+<div class="vm">
+<div id="sec-vision"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><small>OUR VISION</small><h3>رؤيتنا</h3><p>أن نكون شركة استشارات هندسية رائدة في المنطقة، تتميز بالابتكار والنزاهة والالتزام بإنشاء بيئات مستدامة تتمحور حول الإنسان، تسهم في إثراء المجتمعات وصياغة مستقبل أفضل.</p></div>
+<div id="sec-mission"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><small>OUR MISSION</small><h3>رسالتنا</h3><p>تقديم خدمات استشارية هندسية متكاملة بأعلى مستويات التميز والنزاهة والابتكار، من خلال توفير حلول عالية الجودة ومستدامة وذات قيمة مضافة، تلبي احتياجات عملائنا، وتدعم تنمية المجتمع، وتسهم في بناء مستقبل أفضل.</p></div>
+</div></div>
+<div class="wrap" id="sec-2030"><div class="y3"><div class="eyebrow">TOWARDS SAUDI ARABIA VISION 2030</div><h2>نحو رؤية المملكة <em>2030</em></h2><p class="t">نلتزم في معالي بدعم مستهدفات رؤية المملكة 2030 من خلال تقديم حلول هندسية مبتكرة ومستدامة تسهم في تطوير البنية التحتية ورفع جودة الحياة، والمساهمة في بناء مدن أكثر ازدهارًا ومرونة للمستقبل.</p><div class="pil"><div><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>تنمية مستدامة</b><small>Sustainable Development</small></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg><b>مجتمعات مزدهرة</b><small>Thriving Communities</small></div><div><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><b>ابتكار في التطبيق</b><small>Innovation in Practice</small></div><div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg><b>جودة حياة أفضل</b><small>A Higher Quality of Life</small></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><b>مستقبل مشرق</b><small>A Brighter Tomorrow</small></div></div><div class="vals"><span>Vision Aligned</span><span>Sustainable Impact</span><span>People Empowerment</span><span>Lasting Value</span></div></div></div>
+</div>
+<style>
+html .stat b{background:linear-gradient(105deg,transparent 0,transparent 43%,rgba(255,235,176,.25) 47.5%,#fffdf2 49.7%,#fffdf2 50.3%,rgba(255,235,176,.4) 51.2%,rgba(255,235,176,.12) 57%,transparent 63%,transparent 100%) no-repeat,linear-gradient(180deg,#FFEBB0 0%,#D4A93C 55%,#8a6a1c 100%);background-size:300% 100%,100% 100%;background-position:0% 0,0 0;-webkit-background-clip:text;background-clip:text}
+@keyframes gsw{0%{background-position:0% 0,0 0}70%,100%{background-position:90% 0,0 0}}
+@media(hover:hover){.stat:hover b{animation:gsw 1.7s cubic-bezier(.45,0,.2,1) infinite}}
+.stat.hot b{animation:gsw 1.7s cubic-bezier(.45,0,.2,1) infinite}
+html[data-theme=light] .stat b{background:linear-gradient(105deg,transparent 0,transparent 43%,rgba(212,169,60,.25) 47.5%,#C8961E 49.7%,#C8961E 50.3%,rgba(212,169,60,.4) 51.2%,rgba(212,169,60,.12) 57%,transparent 63%,transparent 100%) no-repeat,linear-gradient(180deg,#6A645A 0%,#2B2823 55%,#161411 100%);background-size:300% 100%,100% 100%;background-position:0% 0,0 0;-webkit-background-clip:text;background-clip:text}
+@media(prefers-reduced-motion:reduce){.stat:hover b,.stat.hot b{animation:none}}
+</style>
+<style>.fdl{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}.fdl span{color:var(--mute);font-size:15px}.fdl a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(212,169,60,.5);border-radius:999px;color:var(--gold2,#F0D78C);font-weight:700;font-size:15px;text-decoration:none;transition:background .25s,color .25s,border-color .25s}.fdl a:hover{background:#D4A93C;color:#1a130a;border-color:#D4A93C}.fdl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html[data-theme=light] .fdl a{color:#7A5A0E;border-color:rgba(122,90,14,.5)}html[data-theme=light] .fdl a:hover{background:#B8860B;color:#fff}</style>
 <section id="stats"><div class="wrap stats">
   <div class="stat"><em class="mo">أكثر من</em><b data-n="150">150</b><span>مشروعًا بخبرة فريقنا</span></div>
   <div class="stat"><b data-n="4">4</b><span>شهادات من الهيئة العامة للعقار</span></div>
@@ -185,7 +271,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <section id="paths"><div class="wrap">
   <div class="eyebrow">من أنت؟</div><h2>اختر الطريق الأقرب لك</h2>
   <div class="grid">
-    <a class="path p1" href="#sec-trust" data-go="sec-trust"><img class="pi" src="img/mall.webp" alt="" loading="lazy"><div class="pb"><span class="pn2">01</span><h3>للجهات والمناقصات</h3><p>اعتمادات رسمية، وفريق هندسي متكامل، وخبرة في المشاريع التجارية والسكنية.</p><span class="go">شاهد الاعتمادات <i>↗</i></span></div></a>
+    <a class="path p1" href="#sec-trust" data-go="sec-trust"><img class="pi" src="img/mall.webp" alt="" loading="lazy"><div class="pb"><span class="pn2">01</span><h3>الجهات الحكومية</h3><p>اعتمادات رسمية، وفريق هندسي متكامل، وخبرة في المشاريع التجارية والسكنية.</p><span class="go">شاهد الاعتمادات <i>↗</i></span></div></a>
     <a class="path p2" href="#sec-services" data-go="sec-services"><img class="pi" src="img/villa.webp" alt="" loading="lazy"><div class="pb"><span class="pn2">02</span><h3>للأفراد وبناء البيوت</h3><p>من فكرة بيتك إلى الرخصة والتصميم والإشراف، كل شيء عند جهة واحدة.</p><span class="go">شاهد الخدمات <i>↗</i></span></div></a>
   </div></section>
 
@@ -221,35 +307,65 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 <style>
 #sec-works{padding:100px 0 80px;background:var(--bg2);border-block:1px solid var(--line)}
 #sec-works .head{padding:0 max(24px,6vw);margin-bottom:30px}
-.track{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,24vh,260px);gap:14px;padding:0 max(24px,6vw)}
-.work{position:relative;border-radius:24px;overflow:hidden;background:#000;cursor:zoom-in;outline:none;border:1px solid rgba(212,169,60,.14)}
-.work.g1{grid-column:span 2;grid-row:span 2}.work.g3{grid-row:span 2}
-.work img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.work:hover img,.work:focus-visible img{transform:scale(1.06)}
-.work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,7,4,.88));pointer-events:none}
-.work figcaption{position:absolute;z-index:2;inset:auto 0 0 0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;transform:translateY(14px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.work:hover figcaption,.work:focus-visible figcaption{transform:none}
-.work figcaption b{font-size:19px}
-.work figcaption i{font-style:normal;font-size:13px;color:#1b140b;background:var(--gold2);border-radius:999px;padding:3px 14px;opacity:0;transform:translateY(8px);transition:.4s}
-.work:hover figcaption i,.work:focus-visible figcaption i{opacity:1;transform:none}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 max(24px,6vw)}
+#sec-works .wt{padding:0 max(24px,6vw)}
+#sec-works .wt.ptabs{margin:6px 0 26px}
+.work{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:zoom-in;outline:none;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.work[hidden]{display:none}
+.work:hover,.work:focus-visible{transform:translateY(-4px);border-color:var(--gold)}
+.work .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.work img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.work:hover img,.work:focus-visible img{transform:scale(1.05)}
+.work figcaption{padding:16px 18px 20px;display:flex;flex-direction:column;gap:3px}
+.work figcaption b{font-size:18px;line-height:1.5}
+.work figcaption .en{font-size:13px;color:var(--mute);text-align:right}
+.work figcaption p{font-size:14.5px;color:var(--mute);line-height:1.85;margin-top:6px}
+#lb p{max-width:min(760px,90vw);text-align:center}
+#lb p small{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:6px;line-height:1.8}
 .work .k{position:absolute;z-index:2;top:16px;right:16px;background:rgba(17,12,7,.72);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:13px;color:var(--gold2)}
-.notable{padding:44px max(24px,6vw) 0}.notable h3{font-size:22px;color:var(--gold2);margin-bottom:16px;display:flex;align-items:baseline;gap:12px}.notable h3 small{font-size:14px;font-weight:400;color:var(--mute)}
-.ng{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.np{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(10,7,4,.5);display:flex;flex-direction:column;gap:6px}.np i{font-style:normal;align-self:flex-start;font-size:12px;color:#1b140b;background:var(--gold2);border-radius:999px;padding:1px 12px}.np b{font-size:18px}.np span{color:var(--mute);font-size:14px;line-height:1.6}
-@media(max-width:900px){.ng{grid-template-columns:repeat(2,1fr)}}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(8,6,3,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:30px}
+#plb{position:fixed;inset:0;z-index:200;background:rgba(8,6,3,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:30px}
 #lb.on{display:flex}
+#plb.on{display:flex}
 #lb img{max-width:min(1100px,92vw);max-height:76vh;border-radius:20px;border:1px solid var(--line);object-fit:contain}
+#plb img{max-width:min(1100px,92vw);max-height:76vh;border-radius:20px;border:1px solid var(--line);object-fit:contain}
 #lb p{font-size:20px;font-weight:700}
+#plb p{font-size:20px;font-weight:700}
 #lb button{position:absolute;background:rgba(212,169,60,.14);border:1px solid var(--line);color:var(--cream);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+#plb button{position:absolute;background:rgba(212,169,60,.14);border:1px solid var(--line);color:var(--cream);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
 #lb .x{top:22px;left:22px}#lb .nx{top:50%;left:22px}#lb .pv2{top:50%;right:22px}
-@media(max-width:900px){#sec-works{padding:80px 0 50px}.track{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}.work.g1{grid-column:span 2;grid-row:span 1}.work.g3{grid-row:span 1}.work figcaption{transform:none;padding:14px}.work figcaption b{font-size:15px}.work figcaption i{display:none}}
+#plb .x{top:22px;left:22px}#plb .nx{top:50%;left:22px}#plb .pv2{top:50%;right:22px}
+@media(max-width:1000px){.track{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){#sec-works{padding:80px 0 50px}}@media(max-width:620px){.track{grid-template-columns:1fr}}
 </style>
 <section id="sec-works">
   <div class="head"><div class="eyebrow">أعمالنا</div><h2>من التصميم إلى الواقع</h2></div>
-  <div class="track" id="track"><figure class="work g1" tabindex="0" data-i="0"><img src="img/villa.webp" alt="واجهة فيلا" loading="lazy"><span class="k">فلل</span><figcaption><b>واجهة فيلا</b><i>عرض</i></figcaption></figure><figure class="work g3" tabindex="0" data-i="1"><img src="img/structure.webp" alt="المخططات الإنشائية" loading="lazy"><span class="k">إنشائي</span><figcaption><b>المخططات الإنشائية</b><i>عرض</i></figcaption></figure><figure class="work g3" tabindex="0" data-i="2"><img src="img/gym_a.webp" alt="النادي: الممر" loading="lazy"><span class="k">داخلي</span><figcaption><b>النادي: الممر</b><i>عرض</i></figcaption></figure><figure class="work g1" tabindex="0" data-i="3"><img src="img/mall.webp" alt="واجهة الروضة مول" loading="lazy"><span class="k">تجاري</span><figcaption><b>واجهة الروضة مول</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="4"><img src="img/safety.webp" alt="السلامة من الحريق" loading="lazy"><span class="k">سلامة</span><figcaption><b>السلامة من الحريق</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="5"><img src="img/cafe.webp" alt="مقهى" loading="lazy"><span class="k">داخلي</span><figcaption><b>مقهى</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="6"><img src="img/dental.webp" alt="عيادة أسنان" loading="lazy"><span class="k">داخلي</span><figcaption><b>عيادة أسنان</b><i>عرض</i></figcaption></figure><figure class="work" tabindex="0" data-i="7"><img src="img/gym_b.webp" alt="النادي: التمارين" loading="lazy"><span class="k">داخلي</span><figcaption><b>النادي: التمارين</b><i>عرض</i></figcaption></figure></div>
-  <div class="notable"><h3>مشاريع مختارة <small>من أكثر من 150 مشروعًا</small></h3><div class="ng"><div class="np"><i>تجاري</i><b>مول الروضة</b><span>تصميم الواجهات</span></div><div class="np"><i>سلامة</i><b>مول الكعكي</b><span>الحماية من الحريق وخطط الإخلاء</span></div><div class="np"><i>تجاري</i><b>مول جدة</b><span>المخططات المعمارية، استخدام متعدد</span></div><div class="np"><i>طبي</i><b>مجمع معالي للعيادات</b><span>المخططات المعمارية</span></div><div class="np"><i>ديني</i><b>مسجد</b><span>المخطط العام والتصميم</span></div><div class="np"><i>سلامة</i><b>قاعة أفراح</b><span>أنظمة إنذار الحريق</span></div><div class="np"><i>صناعي</i><b>مستودعات ومرافق لوجستية</b><span>الحماية من الحريق</span></div><div class="np"><i>بنية تحتية</i><b>عبّارة</b><span>تفاصيل القوالب والتسليح</span></div></div></div>
-</section>
+  <div class="wt ptabs wtabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-w="all">الكل<small>18</small></button><button role="tab" aria-selected="false" data-w="fac">واجهات<small>4</small></button><button role="tab" aria-selected="false" data-w="int">تصميم داخلي<small>13</small></button></div>
+  <div class="track" id="track"><figure class="work" tabindex="0" data-c="fac" data-t="فيلا · الواجهة الرئيسية" data-d="واجهة كلاسيكية بمدخل رئيسي مقوّس ونوافذ عالية وإضاءة جدارية تُبرز تفاصيلها."><div class="im"><img src="img/works/villa-main-t.webp" data-full="img/works/villa-main.webp" alt="فيلا · الواجهة الرئيسية" loading="lazy" decoding="async" width="720" height="540"><span class="k">واجهات</span></div><figcaption><b>فيلا · الواجهة الرئيسية</b><span class="en" dir="ltr">Villa · Main Elevation</span><p>واجهة كلاسيكية بمدخل رئيسي مقوّس ونوافذ عالية وإضاءة جدارية تُبرز تفاصيلها.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="مقهى · قاعة الطعام" data-d="خامات دافئة وعناصر طبيعية وإضاءة هادئة تصنع تجربة طعام حميمة."><div class="im"><img src="img/works/eclat-1-t.webp" data-full="img/works/eclat-1.webp" alt="مقهى · قاعة الطعام" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>مقهى · قاعة الطعام</b><span class="en" dir="ltr">Café Éclat</span><p>خامات دافئة وعناصر طبيعية وإضاءة هادئة تصنع تجربة طعام حميمة.</p></figcaption></figure><figure class="work" tabindex="0" data-c="fac" data-t="الروضة مول · المنظور العام" data-d="وجهة عصرية للتسوق والمطاعم ونمط الحياة."><div class="im"><img src="img/works/rawda-view-t.webp" data-full="img/works/rawda-view.webp" alt="الروضة مول · المنظور العام" loading="lazy" decoding="async" width="720" height="540"><span class="k">واجهات</span></div><figcaption><b>الروضة مول · المنظور العام</b><span class="en" dir="ltr">Al-Rawda Mall</span><p>وجهة عصرية للتسوق والمطاعم ونمط الحياة.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="عيادة أسنان · غرفة الكشف" data-d="بيئة عصرية وهادئة صُمّمت للراحة والكفاءة وتجربة أفضل للمريض."><div class="im"><img src="img/works/dental-1-t.webp" data-full="img/works/dental-1.webp" alt="عيادة أسنان · غرفة الكشف" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>عيادة أسنان · غرفة الكشف</b><span class="en" dir="ltr">Dental Clinic</span><p>بيئة عصرية وهادئة صُمّمت للراحة والكفاءة وتجربة أفضل للمريض.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="مقهى عائلي · الصالة الرئيسية" data-d="مقهى عصري للتجمعات العائلية، تجتمع فيه الخامات الدافئة والعناصر الطبيعية والتصميم المعاصر في تجربة حيوية ومرحّبة."><div class="im"><img src="img/works/family-1-t.webp" data-full="img/works/family-1.webp" alt="مقهى عائلي · الصالة الرئيسية" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>مقهى عائلي · الصالة الرئيسية</b><span class="en" dir="ltr">Ma Family Café</span><p>مقهى عصري للتجمعات العائلية، تجتمع فيه الخامات الدافئة والعناصر الطبيعية والتصميم المعاصر في تجربة حيوية ومرحّبة.</p></figcaption></figure><figure class="work" tabindex="0" data-c="fac" data-t="فيلا · منظور الواجهة" data-d="منظور ثلاثي الأبعاد يُظهر كتلة المبنى وتفاصيل الواجهة والإضاءة الليلية."><div class="im"><img src="img/works/villa-view-t.webp" data-full="img/works/villa-view.webp" alt="فيلا · منظور الواجهة" loading="lazy" decoding="async" width="720" height="540"><span class="k">واجهات</span></div><figcaption><b>فيلا · منظور الواجهة</b><span class="en" dir="ltr">Villa · Perspective View</span><p>منظور ثلاثي الأبعاد يُظهر كتلة المبنى وتفاصيل الواجهة والإضاءة الليلية.</p></figcaption></figure><figure class="work" tabindex="0" data-c="str" data-t="الأعمال الإنشائية" data-d="من المخططات الإنشائية إلى الواقع: تصميم الهيكل والأساسات وتفاصيل التسليح."><div class="im"><img src="img/works/structure-t.webp" data-full="img/works/structure.webp" alt="الأعمال الإنشائية" loading="lazy" decoding="async" width="720" height="540"><span class="k">إنشائي</span></div><figcaption><b>الأعمال الإنشائية</b><span class="en" dir="ltr">Structural Design</span><p>من المخططات الإنشائية إلى الواقع: تصميم الهيكل والأساسات وتفاصيل التسليح.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="جمعية تحفيظ القرآن · الاستقبال" data-d="بيئة هادئة وملهمة تدعم التعلّم والتأمل والعمل المجتمعي، وتمزج الهوية الإسلامية بالتصميم المعاصر."><div class="im"><img src="img/works/quran-1-t.webp" data-full="img/works/quran-1.webp" alt="جمعية تحفيظ القرآن · الاستقبال" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>جمعية تحفيظ القرآن · الاستقبال</b><span class="en" dir="ltr">Quran Memorization Association</span><p>بيئة هادئة وملهمة تدعم التعلّم والتأمل والعمل المجتمعي، وتمزج الهوية الإسلامية بالتصميم المعاصر.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="نادي رياضي · الممر الرئيسي" data-d="بيئة نشطة تلهم القوة والتركيز والعافية، تجمع بين العناصر الصناعية والتصميم الحديث."><div class="im"><img src="img/works/hayper-1-t.webp" data-full="img/works/hayper-1.webp" alt="نادي رياضي · الممر الرئيسي" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>نادي رياضي · الممر الرئيسي</b><span class="en" dir="ltr">Hayper Power Gym</span><p>بيئة نشطة تلهم القوة والتركيز والعافية، تجمع بين العناصر الصناعية والتصميم الحديث.</p></figcaption></figure><figure class="work" tabindex="0" data-c="fac" data-t="الروضة مول · الممرات والمقاهي" data-d="ممرات مفتوحة على الأدوار تضم المقاهي والمحلات بتشطيبات خشبية ومشربيات."><div class="im"><img src="img/works/rawda-lounge-t.webp" data-full="img/works/rawda-lounge.webp" alt="الروضة مول · الممرات والمقاهي" loading="lazy" decoding="async" width="720" height="540"><span class="k">واجهات</span></div><figcaption><b>الروضة مول · الممرات والمقاهي</b><span class="en" dir="ltr">Al-Rawda Mall · Café Lounge</span><p>ممرات مفتوحة على الأدوار تضم المقاهي والمحلات بتشطيبات خشبية ومشربيات.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="مقهى · الجلسات المسائية" data-d="إضاءة دافئة مخفية في الأقواس والجدران الحجرية تمنح المكان أجواء المساء."><div class="im"><img src="img/works/eclat-2-t.webp" data-full="img/works/eclat-2.webp" alt="مقهى · الجلسات المسائية" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>مقهى · الجلسات المسائية</b><span class="en" dir="ltr">Café Éclat</span><p>إضاءة دافئة مخفية في الأقواس والجدران الحجرية تمنح المكان أجواء المساء.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="عيادة أسنان · غرفة العلاج" data-d="واجهات زجاجية كبيرة ومعدات حديثة وإضاءة ناعمة لعيادة مريحة."><div class="im"><img src="img/works/dental-2-t.webp" data-full="img/works/dental-2.webp" alt="عيادة أسنان · غرفة العلاج" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>عيادة أسنان · غرفة العلاج</b><span class="en" dir="ltr">Dental Clinic</span><p>واجهات زجاجية كبيرة ومعدات حديثة وإضاءة ناعمة لعيادة مريحة.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="مقهى عائلي · الدرج" data-d="درج معلّق وجدار حجري داكن وإضاءة ذهبية تصنع أجواءً مميزة."><div class="im"><img src="img/works/family-2-t.webp" data-full="img/works/family-2.webp" alt="مقهى عائلي · الدرج" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>مقهى عائلي · الدرج</b><span class="en" dir="ltr">Ma Family Café</span><p>درج معلّق وجدار حجري داكن وإضاءة ذهبية تصنع أجواءً مميزة.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="جمعية تحفيظ القرآن · المكاتب" data-d="مكتب إداري بجدار هندسي مزخرف وإضاءة خفية."><div class="im"><img src="img/works/quran-2-t.webp" data-full="img/works/quran-2.webp" alt="جمعية تحفيظ القرآن · المكاتب" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>جمعية تحفيظ القرآن · المكاتب</b><span class="en" dir="ltr">Quran Memorization Association</span><p>مكتب إداري بجدار هندسي مزخرف وإضاءة خفية.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="نادي رياضي · منطقة التمارين" data-d="أرضيات سوداء وجدران من الطوب والمعدن وإضاءة خطية لمنطقة تمارين قوية."><div class="im"><img src="img/works/hayper-2-t.webp" data-full="img/works/hayper-2.webp" alt="نادي رياضي · منطقة التمارين" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>نادي رياضي · منطقة التمارين</b><span class="en" dir="ltr">Hayper Power Gym</span><p>أرضيات سوداء وجدران من الطوب والمعدن وإضاءة خطية لمنطقة تمارين قوية.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="مقهى عائلي · الجلسات الخارجية" data-d="جلسات خارجية بمظلات على واجهة المقهى."><div class="im"><img src="img/works/family-3-t.webp" data-full="img/works/family-3.webp" alt="مقهى عائلي · الجلسات الخارجية" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>مقهى عائلي · الجلسات الخارجية</b><span class="en" dir="ltr">Ma Family Café</span><p>جلسات خارجية بمظلات على واجهة المقهى.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="جمعية تحفيظ القرآن · مكتب المدير" data-d="مكتب مع ركن جلوس وزخارف إسلامية على الجدار."><div class="im"><img src="img/works/quran-3-t.webp" data-full="img/works/quran-3.webp" alt="جمعية تحفيظ القرآن · مكتب المدير" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>جمعية تحفيظ القرآن · مكتب المدير</b><span class="en" dir="ltr">Quran Memorization Association</span><p>مكتب مع ركن جلوس وزخارف إسلامية على الجدار.</p></figcaption></figure><figure class="work" tabindex="0" data-c="int" data-t="جمعية تحفيظ القرآن · قاعة العمل" data-d="مساحة عمل بجدار مزخرف وشاشة عرض."><div class="im"><img src="img/works/quran-4-t.webp" data-full="img/works/quran-4.webp" alt="جمعية تحفيظ القرآن · قاعة العمل" loading="lazy" decoding="async" width="720" height="540"><span class="k">تصميم داخلي</span></div><figcaption><b>جمعية تحفيظ القرآن · قاعة العمل</b><span class="en" dir="ltr">Quran Memorization Association</span><p>مساحة عمل بجدار مزخرف وشاشة عرض.</p></figcaption></figure></div>
+  </section>
+<style>
+#sec-plans{padding:100px 0 90px}
+#sec-plans .lead{margin-bottom:6px}
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 28px}
+.ptabs button{font:inherit;font-weight:700;font-size:16px;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.ptabs button small{opacity:.6;font-weight:500;margin-inline-start:7px}
+.ptabs button:hover{border-color:var(--gold)}
+.ptabs button.on{background:var(--gold);border-color:var(--gold);color:#1a130a}
+html[data-theme=light] .ptabs button.on{color:#F8F2E4}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.pl{margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);cursor:zoom-in;transition:transform .3s,border-color .3s;animation:plin .45s ease both}
+.pl[hidden]{display:none}
+.pl:hover,.pl:focus-visible{transform:translateY(-4px);border-color:var(--gold);outline:none}
+.pl img{display:block;width:100%;height:auto;aspect-ratio:1167/825;object-fit:cover;background:#fff}
+.pl figcaption{padding:14px 18px 16px;display:flex;flex-direction:column;gap:3px}
+.pl figcaption b{font-size:16.5px;line-height:1.5}
+.pl figcaption span{font-size:13px;color:var(--mute);text-align:right}
+@keyframes plin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pl{animation:none}}
+</style>
+<section id="sec-plans"><div class="wrap"><div class="eyebrow">من أعمالنا</div><h2>مخططاتنا</h2><p class="lead">نماذج من مخططاتنا المعمارية والإنشائية ومخططات السلامة والحريق في مشاريعنا. اضغط على أي مخطط لتكبيره.</p><div class="ptabs" role="tablist"><button class="on" role="tab" aria-selected="true" data-t="arch">معماري<small>8</small></button><button role="tab" aria-selected="false" data-t="str">إنشائي<small>4</small></button><button role="tab" aria-selected="false" data-t="fire">سلامة وحريق<small>3</small></button></div><div class="pgrid" id="pgrid"><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/villa-site-t.webp" data-full="img/plans/villa-site.webp" alt="مخطط الموقع العام · فيلا" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>مخطط الموقع العام · فيلا</b><span dir="ltr">Site Plan</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/villa-plans-t.webp" data-full="img/plans/villa-plans.webp" alt="المخططات المعمارية · فيلا" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>المخططات المعمارية · فيلا</b><span dir="ltr">Ground · First · Roof Plan</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/villa-elevation-t.webp" data-full="img/plans/villa-elevation.webp" alt="الواجهة الأمامية · فيلا" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>الواجهة الأمامية · فيلا</b><span dir="ltr">Front Elevation</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/villa-section-t.webp" data-full="img/plans/villa-section.webp" alt="المقطع المعماري · فيلا" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>المقطع المعماري · فيلا</b><span dir="ltr">Architectural Section</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/mosque-site-t.webp" data-full="img/plans/mosque-site.webp" alt="الموقع العام · مسجد" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>الموقع العام · مسجد</b><span dir="ltr">Site Plan & Master Plan</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/mosque-section-t.webp" data-full="img/plans/mosque-section.webp" alt="المقطع المعماري · مسجد" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>المقطع المعماري · مسجد</b><span dir="ltr">Architectural Section</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/clinics-plans-t.webp" data-full="img/plans/clinics-plans.webp" alt="المخططات المعمارية · مجمع معالي للعيادات" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>المخططات المعمارية · مجمع معالي للعيادات</b><span dir="ltr">Basement · Ground · First Plan</span></figcaption></figure><figure class="pl" tabindex="0" data-c="arch"><img src="img/plans/jeddah-mall-plans-t.webp" data-full="img/plans/jeddah-mall-plans.webp" alt="المخططات المعمارية · مول جدة" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>المخططات المعمارية · مول جدة</b><span dir="ltr">Site · Basement · Floor Plans</span></figcaption></figure><figure class="pl" tabindex="0" data-c="fire"><img src="img/plans/logistics-fire-1-t.webp" data-full="img/plans/logistics-fire-1.webp" alt="الحماية من الحريق والإخلاء · مستودعات ومرافق لوجستية" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>الحماية من الحريق والإخلاء · مستودعات ومرافق لوجستية</b><span dir="ltr">Fire Fighting · Fire Alarm · Evacuation</span></figcaption></figure><figure class="pl" tabindex="0" data-c="fire"><img src="img/plans/logistics-fire-2-t.webp" data-full="img/plans/logistics-fire-2.webp" alt="الحماية من الحريق والإخلاء · مستودعات ومرافق لوجستية" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>الحماية من الحريق والإخلاء · مستودعات ومرافق لوجستية</b><span dir="ltr">Fire Fighting · Fire Alarm · Evacuation</span></figcaption></figure><figure class="pl" tabindex="0" data-c="fire"><img src="img/plans/kaki-mall-fire-t.webp" data-full="img/plans/kaki-mall-fire.webp" alt="الحماية من الحريق والإخلاء · مول الكعكي" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>الحماية من الحريق والإخلاء · مول الكعكي</b><span dir="ltr">Evacuation · Sprinkler · Fire Alarm</span></figcaption></figure><figure class="pl" tabindex="0" data-c="str"><img src="img/plans/hall-structural-t.webp" data-full="img/plans/hall-structural.webp" alt="مخطط إنشائي · قاعة أفراح" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>مخطط إنشائي · قاعة أفراح</b><span dir="ltr">Structural Floor Plan</span></figcaption></figure><figure class="pl" tabindex="0" data-c="str"><img src="img/plans/culvert-structural-t.webp" data-full="img/plans/culvert-structural.webp" alt="مخطط إنشائي · عبّارة" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>مخطط إنشائي · عبّارة</b><span dir="ltr">Culvert Structural Layout</span></figcaption></figure><figure class="pl" tabindex="0" data-c="str"><img src="img/plans/rebar-details-t.webp" data-full="img/plans/rebar-details.webp" alt="تفاصيل تسليح مختلفة" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>تفاصيل تسليح مختلفة</b><span dir="ltr">Reinforcement Details</span></figcaption></figure><figure class="pl" tabindex="0" data-c="str"><img src="img/plans/flagpole-structural-t.webp" data-full="img/plans/flagpole-structural.webp" alt="ساري العلم بقصر السلام" loading="lazy" decoding="async" width="600" height="424"><figcaption><b>ساري العلم بقصر السلام</b><span dir="ltr">Foundation & Structural Layout</span></figcaption></figure></div></div></section>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="إغلاق">✕</button><button class="pv2" aria-label="السابق">›</button><img loading="lazy" decoding="async" alt=""><p></p><button class="nx" aria-label="التالي">‹</button></div>
+
+<div id="plb" role="dialog" aria-modal="true"><button class="x" aria-label="إغلاق">✕</button><button class="pv2" aria-label="السابق">›</button><img decoding="async" alt=""><p></p><button class="nx" aria-label="التالي">‹</button></div>
 
 
 <style>
@@ -277,8 +393,8 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .cd span{position:relative;font-size:18px;font-weight:700;line-height:1.5}
 .ph3{font-size:24px;margin:4px 0 26px}
 .mq{direction:ltr;overflow:hidden;margin-top:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mt{display:flex;gap:14px;width:max-content;animation:mqa 48s linear infinite}
-.mq.r .mt{animation-direction:reverse;animation-duration:56s}
+.mt{display:flex;gap:14px;width:max-content;animation:mqa 30s linear infinite}
+.mq.r .mt{animation-direction:reverse;animation-duration:35s}
 .mq:hover .mt{animation-play-state:paused}
 @keyframes mqa{to{transform:translateX(-50%)}}
 .lg{flex:none;width:170px;height:92px;background:#f4ecdc;border-radius:18px;display:grid;place-items:center;padding:14px 18px;overflow:hidden;transition:transform .35s}
@@ -289,9 +405,26 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 @media(max-width:560px){.cs{grid-template-columns:1fr}.cd{min-height:0;flex-direction:row;align-items:center}.lg{width:130px;height:74px}}
 @media(prefers-reduced-motion:reduce){.mt{animation:none}.mq{overflow-x:auto}}
 </style>
+<style>
+.cd[data-doc]{cursor:pointer}
+.cd[data-doc] span::after{content:"عرض الوثيقة ←";display:block;font-size:12px;color:var(--gold);font-weight:600;margin-top:6px}
+.cd[data-doc]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#dlb{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,8,5,.94);color:#F4ECDC;padding:56px 16px 20px}
+#dlb.on{display:flex}
+#dlb .dw{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:auto}
+#dlb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#dlb .cp{margin-top:12px;font-weight:700;font-size:17px;text-align:center}
+#dlb .cp small{display:block;color:#B9AB8F;font-weight:500;font-size:13px;margin-top:3px}
+#dlb button{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(214,177,96,.4);color:#F4ECDC;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer}
+#dlb button:hover{background:rgba(214,177,96,.3)}
+#dlb .x{top:12px;left:14px}#dlb .nx{left:14px;top:50%}#dlb .pv{right:14px;top:50%}
+@media(max-width:600px){#dlb .nx,#dlb .pv{top:auto;bottom:14px}#dlb{padding-bottom:70px}}
+</style>
+<div id="dlb" role="dialog" aria-modal="true" aria-label="عرض الوثيقة"><button class="x" aria-label="إغلاق">✕</button><button class="pv" aria-label="التالي">›</button><button class="nx" aria-label="السابق">‹</button><div class="dw"><img alt=""></div><div class="cp"></div></div>
 <section id="sec-trust"><div class="wrap">
-  <div class="eyebrow">الثقة · <b data-n="8">8</b> اعتمادات</div><h2>اعتمادات رسمية</h2>
-  <div class="cg"><h3>الهيئات والتسجيل</h3><div class="cs"><div class="cd" style="--i:0"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>السجل التجاري</span></div><div class="cd" style="--i:1"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>شهادة الهيئة السعودية للمهندسين</span></div><div class="cd" style="--i:2"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>العنوان الوطني</span></div><div class="cd" style="--i:3"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>شهادة تسجيل ضريبة القيمة المضافة</span></div></div></div><div class="cg"><h3>شهادات الهيئة العامة للعقار</h3><div class="cs"><div class="cd" style="--i:0"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V8l6-3v15M2.5 20h8M7 10h.01M7 13h.01M7 16h.01"/><circle cx="16" cy="12.5" r="3"/><path d="M18.2 14.7L21 17.5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فحص المباني القائمة</span></div><div class="cd" style="--i:1"><svg class="ic" viewBox="0 0 24 24"><path d="M3 15l9-9 6 6-9 9z"/><path d="M8 10l2 2M11 7l2 2M5 13l2 2"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فحص جودة البناء</span></div><div class="cd" style="--i:2"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M10 5v14"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>استشاري هندسي لمشاريع البيع على الخارطة</span></div><div class="cd" style="--i:3"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فرز الوحدات العقارية</span></div></div></div>
+  <div class="eyebrow">الثقة · <b data-n="12">12</b> اعتمادًا ووثيقة</div><h2>اعتمادات رسمية</h2>
+  <div class="cg"><h3>الهيئات والتسجيل</h3><div class="cs"><div class="cd" style="--i:0" data-doc="img/docs/cr.webp" data-t="السجل التجاري" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>السجل التجاري</span></div><div class="cd" style="--i:1" data-doc="img/docs/sce.webp" data-t="شهادة الهيئة السعودية للمهندسين" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>شهادة الهيئة السعودية للمهندسين</span></div><div class="cd" style="--i:2" data-doc="img/docs/addr.webp" data-t="العنوان الوطني" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-10a6 6 0 10-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>العنوان الوطني</span></div><div class="cd" style="--i:3" data-doc="img/docs/vat.webp" data-t="شهادة تسجيل ضريبة القيمة المضافة" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="7.5" cy="7.5" r="2.3"/><circle cx="16.5" cy="16.5" r="2.3"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>شهادة تسجيل ضريبة القيمة المضافة</span></div></div></div><div class="cg"><h3>شهادات الهيئة العامة للعقار</h3><div class="cs"><div class="cd" style="--i:0" data-doc="img/docs/exist.webp" data-t="فحص المباني القائمة" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V8l6-3v15M2.5 20h8M7 10h.01M7 13h.01M7 16h.01"/><circle cx="16" cy="12.5" r="3"/><path d="M18.2 14.7L21 17.5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فحص المباني القائمة</span></div><div class="cd" style="--i:1" data-doc="img/docs/quality.webp" data-t="فحص جودة البناء" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M3 15l9-9 6 6-9 9z"/><path d="M8 10l2 2M11 7l2 2M5 13l2 2"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فحص جودة البناء</span></div><div class="cd" style="--i:2" data-doc="img/docs/offplan.webp" data-t="استشاري هندسي لمشاريع البيع على الخارطة" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 10h16M10 5v14"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>استشاري هندسي لمشاريع البيع على الخارطة</span></div><div class="cd" style="--i:3" data-doc="img/docs/subdiv.webp" data-t="فرز الوحدات العقارية" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>فرز الوحدات العقارية</span></div></div></div>
+  <div class="cg"><h3>تراخيص وعضويات إضافية</h3><div class="cs"><div class="cd" style="--i:0" data-doc="img/docs/lic.webp" data-t="ترخيص مزاولة نشاط" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 16h5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>ترخيص مزاولة نشاط</span></div><div class="cd" style="--i:1" data-doc="img/docs/rega.webp" data-t="شهادة تأهيل استشاري هندسي من الهيئة العامة للعقار" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>شهادة تأهيل استشاري هندسي من الهيئة العامة للعقار</span></div><div class="cd" style="--i:2" data-doc="img/docs/city.webp" data-t="تصنيف مقدمي خدمات المدن" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>تصنيف مقدمي خدمات المدن</span></div><div class="cd" style="--i:3" data-doc="img/docs/chamber.webp" data-t="عضوية الغرفة التجارية" tabindex="0" role="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3-6 7-6s7 2.4 7 6"/></svg><svg class="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path pathLength="1" d="M7.5 12.4l3 3 6-6.4"/></svg><span>عضوية الغرفة التجارية</span></div></div></div>
   <div class="eyebrow" style="margin-top:80px">شركاء النجاح</div><h3 class="ph3">جهات وشركات نعمل معها</h3>
 </div>
 <div class="mq"><div class="mt"><div class="lg"><img src="img/partners/p00.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p01.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p02.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p03.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p04.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p05.png" alt="" loading="lazy"></div><div class="lg inv"><img src="img/partners/p06.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p07.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p08.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p09.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p10.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p11.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p12.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p13.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p00.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p01.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p02.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p03.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p04.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p05.png" alt="" loading="lazy"></div><div class="lg inv"><img src="img/partners/p06.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p07.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p08.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p09.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p10.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p11.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p12.png" alt="" loading="lazy"></div><div class="lg"><img src="img/partners/p13.png" alt="" loading="lazy"></div></div></div>
@@ -306,6 +439,7 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .pill i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#1a130a;color:var(--gold);font-size:22px;transition:transform .35s}
 .pill:hover{transform:translateY(-5px);background:var(--gold2);box-shadow:0 18px 40px rgba(212,169,60,.28)}
 .pill:hover i{transform:rotate(45deg)}
+.pill .mi:hover,.pill:hover .mi{transform:scale(1.1) rotate(-8deg)}
 .cta .row2{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}
 .pill.alt{margin-top:0;padding:16px 32px;background:transparent;color:var(--gold2);border:1px solid var(--gold);font-size:clamp(16px,2vw,20px);gap:12px}
 .pill.alt i{width:32px;height:32px;font-size:17px}
@@ -353,20 +487,29 @@ h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;line-height:1.2;margin-botto
 .opt .bar{display:block;height:3px;border-radius:3px;background:rgba(212,169,60,.15);margin-top:9px;overflow:hidden}
 .opt .bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transform-origin:100% 50%}
 .burst{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:99}
+.cq{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.cq .pill.alt{padding:15px 26px;gap:11px;font-size:clamp(16px,1.9vw,19px)}
+.cq .pill.alt svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.cq{gap:8px;flex-wrap:nowrap}.cq .pill.alt{padding:12px 14px;gap:7px;font-size:15px}.cq .pill.alt svg{width:18px;height:18px}}
 .cinfo{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:54px;color:var(--cream)}
 .cinfo small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
 </style>
 <section id="sec-contact"><div class="wrap cta">
   <div class="eyebrow">تواصل معنا</div><h2>خلنا نبدأ مشروعك</h2>
   <p class="lead">راسلنا بفكرتك باختصار ونرجع لك.</p>
-  <a class="pill" href="mailto:info@maale.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><span dir="ltr">info@maale.sa</span><i>↗</i></a>
+  <a class="pill" href="mailto:info@maale.sa?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><span dir="ltr">info@maale.sa</span><i class="mi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></i></a>
+  <div class="cq">
+    <a class="pill alt" href="https://wa.me/966566878001?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.1A8 8 0 1 1 8.2 18.8L4 20z"/><path d="M9 9.2c.3 2.4 2.4 4.5 5 5.6l1.3-1.2-1.9-1-.9.7c-.9-.4-1.6-1.1-2-2l.7-.9-1-1.9L9 9.2z"/></svg><span>واتساب</span></a>
+    <a class="pill alt" href="tel:+966566878001"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>اتصل بنا</span></a>
+    <a class="pill alt" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%B1%D9%83%D8%A9%20%D9%85%D8%B9%D8%A7%D9%84%D9%8A%20%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>موقعنا</span></a>
+  </div>
   <div class="dlq" id="dlq"><a class="dlb" id="dlb" href="Maale-Profile-Summary.pdf" download style="text-decoration:none;white-space:nowrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>الملف التعريفي</span><small style="opacity:.7;font-weight:500">PDF · صفحتان</small></a></div>
   <div class="cinfo">
     <p><small>الهاتف</small><span dir="ltr">+966 0566878001</span> · <span dir="ltr">0125398422</span></p>
     <p><small>الموقع</small><span dir="ltr">www.maale.sa</span></p>
   </div>
 </div></section>
-<footer style="padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)">شركة معالي للاستشارات الهندسية · نسخة معاينة</footer>
+<footer style="padding:30px 0 26px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)"><div class="fdl"><span>حمّل الملف التعريفي:</span><a id="ppBtn" href="Maale-Company-Profile.pptx" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PowerPoint</a><a id="pdfBtn" href="Maale-Company-Profile.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PDF</a></div>شركة معالي للاستشارات الهندسية · نسخة معاينة</footer>
 
 <script src="vendor/three.min.js"></script>
 <script src="vendor/gsap.min.js"></script>
@@ -499,6 +642,24 @@ try{
   size();window.addEventListener('resize',size);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting},{rootMargin:'200px'}).observe(hero);
   var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+  var LIGHT=false;setTimeout(function(){if(document.documentElement.getAttribute('data-theme')==='light')window.__heroTheme(true)},0);
+  window.__heroTheme=function(l){
+    LIGHT=!!l;
+    scene.traverse(function(o){var m=o.material;if(!m)return;(Array.isArray(m)?m:[m]).forEach(function(mm){
+      if(!mm.userData.o)mm.userData.o={c:mm.color?mm.color.getHex():null,b:mm.blending,op:mm.opacity};
+      var q=mm.userData.o;
+      if(l){
+        if(q.b!==THREE.NormalBlending&&mm!==wm.material)mm.blending=THREE.NormalBlending;
+        if(mm===wm.material){mm.blending=THREE.NormalBlending;mm.color.setHex(0xffffff)}
+        else if(q.c!==null){mm.color.setHex(mm.isMeshBasicMaterial?0x4A4640:0x2B2823)}
+        if(mm.isLineBasicMaterial&&mm.vertexColors)mm.opacity=.28;
+      }else{
+        mm.blending=q.b;if(q.c!==null)mm.color.setHex(q.c);if(mm.isLineBasicMaterial&&mm.vertexColors)mm.opacity=q.op;
+      }
+      mm.needsUpdate=true})});
+    if(scene.fog)scene.fog.color.setHex(l?0xF8F2E4:0x120d08);
+    litPrev=-1;_pk=performance.now()+900;
+  };
   var _lp=-1,_pk=0,_sk=0;['pointermove','pointerdown'].forEach(function(ev){hero.addEventListener(ev,function(){_pk=performance.now()+1500},{passive:true})});window.addEventListener('resize',function(){_pk=performance.now()+600},{passive:true});
   function draw(time){
     if(!visible)return;
@@ -517,8 +678,8 @@ try{
     /* windows light up floor by floor near the end */
     var litF=Math.min(1,Math.max(0,(p-.52)/.44)),lk=Math.round(litF*200),fl=false;
     for(var q=0;q<N;q++){if(flashF[q]>.01){flashF[q]*=.93;fl=true}else flashF[q]=0}
-    wm.visible=litF>0||fl;
-    if(lk!==litPrev||fl){litPrev=lk;WI.forEach(function(w,k){var L=Math.min(1,Math.max(0,litF*(N+1.2)-w.f))*WB[k],ff=flashF[w.f];wc.setRGB(L*.62+ff*.9,L*.46+ff*.75,L*.22+ff*.4);wm.setColorAt(k,wc)});wm.instanceColor.needsUpdate=true;
+    wm.visible=litF>0||(fl&&!LIGHT);
+    if(lk!==litPrev||fl){litPrev=lk;WI.forEach(function(w,k){var L=Math.min(1,Math.max(0,litF*(N+1.2)-w.f))*WB[k],ff=flashF[w.f];if(LIGHT)wc.setRGB(Math.max(0,.97-L*.76),Math.max(0,.95-L*.75),Math.max(0,.9-L*.72));else wc.setRGB(L*.62+ff*.9,L*.46+ff*.75,L*.22+ff*.4);wm.setColorAt(k,wc)});wm.instanceColor.needsUpdate=true;
       mFill.opacity=.045+litF*.1;mFaint.opacity=.22-litF*.1}
     /* scan ring */
     var sc=p>.003&&p<.8;scan.visible=sc;scan.position.y=Math.min(N,shown)*H;sm.opacity=.4+.6*Math.abs(Math.sin(time*.004));
@@ -646,7 +807,7 @@ if(hasGS&&!calm){
   var ps=[].slice.call(document.querySelectorAll('#sec-services .ap'));
   if(!ps.length)return;
   function on(p){ps.forEach(function(x){x.classList.toggle('on',x===p)})}
-  if(matchMedia('(min-width:901px)').matches){
+  {
     var hi=0;if((navigator.hardwareConcurrency||8)<=4)document.documentElement.classList.add('low');ps.forEach(function(p){p.addEventListener('mouseenter',function(){clearTimeout(hi);hi=setTimeout(function(){on(p)},110)});p.addEventListener('mouseleave',function(){clearTimeout(hi)});p.addEventListener('click',function(){clearTimeout(hi);on(p)})});
   }
   if(!calm&&window.gsap&&window.ScrollTrigger){
@@ -657,9 +818,11 @@ if(hasGS&&!calm){
 (function(){
   var ws=[].slice.call(document.querySelectorAll('#track .work')),lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p'),cur=0;
   if(!calm&&window.gsap&&window.ScrollTrigger)gsap.from(ws,{y:60,opacity:0,scale:.96,duration:.9,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'#track',start:'top 85%',once:true}});
-  function open(i){cur=(i+ws.length)%ws.length;var im=ws[cur].querySelector('img');li.src=im.src;lp.textContent=im.alt;lb.classList.add('on');if(window.gsap&&!calm)gsap.fromTo(li,{scale:.92,opacity:0},{scale:1,opacity:1,duration:.5,ease:'power3.out'})}
+  var vis=ws;
+  function open(i){vis=ws.filter(function(w){return !w.hidden});cur=(i+vis.length)%vis.length;var f=vis[cur],im=f.querySelector('img');li.src=im.getAttribute('data-full')||im.src;li.alt=f.getAttribute('data-t');lp.innerHTML='';var b=document.createElement('b');b.textContent=f.getAttribute('data-t');var sm=document.createElement('small');sm.textContent=f.getAttribute('data-d');lp.appendChild(b);lp.appendChild(sm);lb.classList.add('on');if(window.gsap&&!calm)gsap.fromTo(li,{scale:.92,opacity:0},{scale:1,opacity:1,duration:.5,ease:'power3.out'})}
   function close(){lb.classList.remove('on')}
-  ws.forEach(function(w,i){w.addEventListener('click',function(){open(i)});w.addEventListener('keydown',function(e){if(e.key==='Enter')open(i)})});
+  ws.forEach(function(w){w.addEventListener('click',function(){open(ws.filter(function(x){return !x.hidden}).indexOf(w))});w.addEventListener('keydown',function(e){if(e.key==='Enter')w.click()})});
+  var wtb=[].slice.call(document.querySelectorAll('.wtabs button'));wtb.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-w');wtb.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});ws.forEach(function(w){var c=w.getAttribute('data-c');w.hidden=!(t==='all'||c===t)});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},60)})});
   lb.querySelector('.x').onclick=close;lb.querySelector('.nx').onclick=function(){open(cur+1)};lb.querySelector('.pv2').onclick=function(){open(cur-1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
@@ -672,6 +835,86 @@ if(hasGS&&!calm){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target)}})},{threshold:.2});gs.forEach(function(g){io.observe(g)})})();
 })();
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('thm');if(!b)return;var m=document.querySelector('meta[name=theme-color]');
+function set(l){if(l)document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');if(m)m.setAttribute('content',l?'#F8F2E4':'#110C07');try{localStorage.setItem('maale-theme',l?'light':'dark')}catch(e){}if(window.__heroTheme)window.__heroTheme(!!l)}
+if(document.documentElement.getAttribute('data-theme')==='light'&&m)m.setAttribute('content','#F8F2E4');
+b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')!=='light')});
+})();
+
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.ptabs button')),cards=[].slice.call(document.querySelectorAll('#pgrid .pl')),pl=document.getElementById('plb'),pi=pl.querySelector('img'),pp=pl.querySelector('p'),cur=0,vis=[];
+  function show(t){tabs.forEach(function(b){var on=b.getAttribute('data-t')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});cards.forEach(function(c){c.hidden=c.getAttribute('data-c')!==t});if(window.ScrollTrigger)setTimeout(function(){ScrollTrigger.refresh()},60)}
+  tabs.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-t'))})});
+  show('arch');
+  function open(i){vis=cards.filter(function(c){return !c.hidden});cur=(i+vis.length)%vis.length;var im=vis[cur].querySelector('img');pi.src=im.getAttribute('data-full');pi.alt=im.alt;pp.textContent=im.alt;pl.classList.add('on');if(window.gsap&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches)gsap.fromTo(pi,{scale:.94,opacity:0},{scale:1,opacity:1,duration:.4,ease:'power3.out'})}
+  function close(){pl.classList.remove('on')}
+  cards.forEach(function(c){c.addEventListener('click',function(){open(cards.filter(function(x){return !x.hidden}).indexOf(c))});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});
+  pl.querySelector('.x').onclick=close;pl.querySelector('.nx').onclick=function(){open(cur+1)};pl.querySelector('.pv2').onclick=function(){open(cur-1)};
+  pl.addEventListener('click',function(e){if(e.target===pl)close()});
+  document.addEventListener('keydown',function(e){if(!pl.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
+})();
+</script>
+<script>
+(function(){var lb=document.getElementById('dlb');if(!lb)return;var im=lb.querySelector('img'),cp=lb.querySelector('.cp'),L=[].slice.call(document.querySelectorAll('.cd[data-doc]')),i=0;
+function show(n){i=(n+L.length)%L.length;var d=L[i];im.src=d.getAttribute('data-doc');im.alt=d.getAttribute('data-t');cp.innerHTML=d.getAttribute('data-t')+'<small>'+(i+1)+' / '+L.length+'</small>'}
+function open(n){show(n);lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');document.body.style.overflow=''}
+L.forEach(function(d,k){d.addEventListener('click',function(){open(k)});d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(k)}})});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){show(i+1)};lb.querySelector('.nx').onclick=function(){show(i-1)};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('dw'))close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)});})();
+</script>
+<style>
+#zp{position:fixed;z-index:400;display:none;pointer-events:none;border-radius:18px;border:2px solid #D6B160;background-color:#fff;background-repeat:no-repeat;box-shadow:0 24px 70px rgba(0,0,0,.65);opacity:0;transform:scale(.96);transition:opacity .12s,transform .12s}
+#zp.on{display:block}
+#zp i{position:absolute;bottom:10px;left:10px;padding:3px 10px;border-radius:99px;background:rgba(18,13,7,.8);color:#F4ECDC;font:600 12px/1.5 system-ui,sans-serif;font-style:normal;opacity:0;transition:opacity .3s}
+#zp i.sh{opacity:1}
+#zl{position:fixed;z-index:399;display:none;pointer-events:none;border:2px solid #D6B160;background:rgba(214,177,96,.16);border-radius:6px;box-shadow:0 0 0 9999px rgba(0,0,0,.28);opacity:0;transition:opacity .12s}
+#zl.on{display:block}
+#lb img.zm,#plb img.zm,#dlb img.zm{cursor:crosshair}
+</style>
+<div id="zl" aria-hidden="true"></div><div id="zp" aria-hidden="true"><i></i></div>
+<script>
+(function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+var zp=document.getElementById('zp'),zl=document.getElementById('zl'),tag=zp.firstChild,Z=3,img=null,cur=null,tx=.5,ty=.5,px=.5,py=.5,a=0,wa=0,raf=0,tm=0,PW=0,PH=0,hide=0;
+function fx(v){return Math.min(1,Math.max(0,v))}
+function place(r){var vw=innerWidth,vh=innerHeight,M=18;
+var sp=Math.max(vw-r.right,r.left)-M*2,side=(vw-r.right>=r.left)?1:0;
+PW=Math.round(Math.max(240,Math.min(520,sp)));PH=Math.round(Math.min(PW*.86,vh-60));
+var x=side?r.right+M:r.left-M-PW;
+if(sp<240){x=side?Math.max(M,vw-PW-M):M}
+var y=Math.max(14,Math.min(vh-PH-14,r.top+r.height/2-PH/2));
+zp.style.left=x+'px';zp.style.top=y+'px';zp.style.width=PW+'px';zp.style.height=PH+'px'}
+function paint(){raf=0;if(!img)return;var r=img.getBoundingClientRect();
+a=wa;px=tx;py=ty;
+if(wa===0){zp.style.opacity=0;zl.style.opacity=0;clearTimeout(hide);hide=setTimeout(function(){if(wa===0){zp.classList.remove('on');zl.classList.remove('on')}},130);return}
+place(r);
+var lw=Math.min(r.width,PW/Z*(r.width/ (r.width)) ),lh=Math.min(r.height,PH/Z);
+var bw=r.width*Z,bh=r.height*Z;lw=PW/Z;lh=PH/Z;
+var cx=r.left+px*r.width,cy=r.top+py*r.height;
+var lx=Math.min(r.right-lw,Math.max(r.left,cx-lw/2)),ly=Math.min(r.bottom-lh,Math.max(r.top,cy-lh/2));
+zl.style.left=lx+'px';zl.style.top=ly+'px';zl.style.width=lw+'px';zl.style.height=lh+'px';zl.style.opacity=1;
+zp.style.backgroundSize=bw+'px '+bh+'px';
+zp.style.backgroundPosition=(-((lx-r.left)*Z))+'px '+(-((ly-r.top)*Z))+'px';
+zp.style.opacity=1;zp.style.transform='scale(1)';raf=0}
+function kick(){if(!raf)raf=requestAnimationFrame(paint)}
+function stop(){wa=0;paint()}
+function bind(sel){var el=document.querySelector(sel+' img');if(!el)return;el.classList.add('zm');
+el.addEventListener('mouseenter',function(e){if(!el.naturalWidth)return;img=el;if(cur!==el.src){cur=el.src;zp.style.backgroundImage='url("'+el.src+'")'}
+var r=el.getBoundingClientRect();tx=px=fx((e.clientX-r.left)/r.width);ty=py=fx((e.clientY-r.top)/r.height);clearTimeout(hide);zp.classList.add('on');zl.classList.add('on');wa=1;paint()});
+el.addEventListener('mousemove',function(e){if(img!==el)return;var r=el.getBoundingClientRect();tx=fx((e.clientX-r.left)/r.width);ty=fx((e.clientY-r.top)/r.height);paint()});
+el.addEventListener('mouseleave',stop);
+el.addEventListener('wheel',function(e){if(img!==el||wa===0)return;e.preventDefault();Z=Math.min(6,Math.max(1.5,Z+(e.deltaY<0?.4:-.4)));
+tag.textContent=Z.toFixed(1)+'×';tag.classList.add('sh');clearTimeout(tm);tm=setTimeout(function(){tag.classList.remove('sh')},900);paint()},{passive:false});
+el.addEventListener('load',function(){cur=null;wa=0;zp.classList.remove('on');zl.classList.remove('on')})}
+['#lb','#plb','#dlb'].forEach(bind);
+document.addEventListener('keydown',function(){wa=0;zp.classList.remove('on');zl.classList.remove('on')});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button')){wa=0;zp.classList.remove('on');zl.classList.remove('on')}},true)})();
+</script>
+<script>
+(function(){document.querySelectorAll('.stat').forEach(function(el){var t;el.addEventListener('touchstart',function(){el.classList.add('hot')},{passive:true});['touchend','touchcancel'].forEach(function(n){el.addEventListener(n,function(){el.classList.remove('hot')})})})})();
 </script>
 </body>
 </html>

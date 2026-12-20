@@ -1,0 +1,38 @@
+name: Update PowerPoint and PDF
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'Maale-Company-Profile.pptx'
+      - 'Maale-Company-Profile.pdf'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pptx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Install tools
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          npm install --no-save pptxgenjs
+          sudo apt-get update && sudo apt-get install -y libreoffice-impress fonts-liberation fonts-noto-core fonts-dejavu-core
+      - name: Build PowerPoint from the site
+        run: |
+          python -m http.server 8899 >/dev/null 2>&1 &
+          sleep 2
+          python tools/pptx/capture.py
+          node tools/pptx/build.js Maale-Company-Profile.pptx
+          soffice --headless --convert-to pdf Maale-Company-Profile.pptx
+      - name: Commit if changed
+        run: |
+          git config user.name "pptx-bot"
+          git config user.email "pptx-bot@users.noreply.github.com"
+          git add Maale-Company-Profile.pptx Maale-Company-Profile.pdf
+          git diff --cached --quiet || (git commit -m "Update PowerPoint and PDF from site [skip ci]" && git push)

@@ -1,0 +1,115 @@
+import json,sys,io
+from playwright.sync_api import sync_playwright
+from PIL import Image
+import os
+OUT=os.environ.get('PP_OUT','/tmp/pp-work');BASE=os.environ.get('PP_BASE','http://localhost:8899');os.makedirs(OUT,exist_ok=True)
+JS_EXTRACT=r"""
+(sel)=>{
+ const sec=document.querySelector(sel);const sr=sec.getBoundingClientRect();
+ const walker=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);const nodes=[];
+ while(walker.nextNode()){const n=walker.currentNode;if(n.textContent.trim()&&!['SCRIPT','STYLE','NOSCRIPT'].includes(n.parentElement.tagName))nodes.push(n)}
+ const blocks=new Map();
+ const eff=(el)=>{let o=1,e=el;while(e&&e!==document.body){const cs=getComputedStyle(e);o*=parseFloat(cs.opacity);if(cs.visibility==='hidden'||cs.display==='none')return 0;e=e.parentElement}return o};
+ const rgb=(c)=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(',').map(x=>parseFloat(x));if(p.length>3&&p[3]<.2)return null;return [p[0],p[1],p[2]].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase()};
+ nodes.forEach(n=>{
+  let pe=n.parentElement;if(pe.tagName==='X-T')pe=pe.parentElement;if(pe.closest('#nav,#lb,#plb,#dlb,#tip,.sr-only,[aria-hidden=true]'))return;
+  if(eff(pe)<.5)return;
+  let sp;if(pe.tagName==='X-T'){sp=pe}else{sp=document.createElement('x-t');sp.className='tx';n.parentNode.insertBefore(sp,n);sp.appendChild(n)}
+  let b=sp.parentElement;while(b&&getComputedStyle(b).display==='inline')b=b.parentElement;
+  if(!blocks.has(b))blocks.set(b,[]);blocks.get(b).push(sp);
+ });
+ const res=[];
+ blocks.forEach((sps,b)=>{
+  let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const runs=[];
+  sps.forEach(sp=>{const rs=sp.getClientRects();for(const r of rs){if(r.width<1)continue;x1=Math.min(x1,r.left);y1=Math.min(y1,r.top);x2=Math.max(x2,r.right);y2=Math.max(y2,r.bottom)}
+   const pe=sp.parentElement,cs=getComputedStyle(pe);let col=rgb(cs.color);
+   let e=pe;while(!col&&e&&e!==sec){const c2=getComputedStyle(e);if(c2.backgroundClip==='text'||c2.webkitBackgroundClip==='text'){col='D4A93C';break}e=e.parentElement}
+   if(!col)col='D4A93C';
+   const rr=[...sp.getClientRects()].filter(r=>r.width>1)[0]||{left:0,right:0,top:0};runs.push({L:rr.left,R:rr.right,T:rr.top,ib:getComputedStyle(pe).display.includes('inline-block'),t:sp.textContent.replace(/\s+/g,' '),c:col,b:parseInt(cs.fontWeight)>=600,fs:parseFloat(cs.fontSize)})});
+  if(x2<0)return;
+  const fs0=parseFloat(getComputedStyle(b).fontSize);if((y2-y1)<0.6*fs0){const br=b.getBoundingClientRect();y1=br.top;y2=br.bottom}
+  if((x2-x1)<fs0*1.2&&runs.map(r=>r.t).join('').trim().length>3)return;
+  const bs=getComputedStyle(b);const fs=parseFloat(bs.fontSize);let lh=parseFloat(bs.lineHeight);if(isNaN(lh))lh=fs*1.4;
+  res.push({x:x1-sr.left,y:y1-sr.top,w:x2-x1,h:y2-y1,runs,align:bs.textAlign,dir:bs.direction,fs:runs[0].fs,lh,
+   disp:bs.display});
+ });
+ const boxes=[];sec.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>90&&r.height<620&&r.width>140&&r.width<sr.width*.99)boxes.push([r.top-sr.top,r.bottom-sr.top])});
+ const docs=[...sec.querySelectorAll('[data-doc]')].map(e=>{const r=e.getBoundingClientRect();return {x:r.left-sr.left,y:r.top-sr.top,w:r.width,h:r.height,src:e.getAttribute('data-doc'),t:e.getAttribute('data-t')||''}});
+ return {h:sr.height,w:sr.width,texts:res,boxes,docs};
+}
+"""
+JS_HIDE=r"""
+(on)=>{let st=document.getElementById('pph');if(!st){st=document.createElement('style');st.id='pph';st.textContent='html.pphide .tx{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}html.pphide [data-bgc]{background:none!important}html.pphide #nav,html.pphide .dots,html.pphide .hud,html.pphide #ihint,html.pphide #tip,html.pphide #prog,html.pphide [class*=cursor],html.pphide #cursor{display:none!important}';document.head.appendChild(st)}
+ document.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e);if(c.backgroundClip==='text'||c.webkitBackgroundClip==='text')e.setAttribute('data-bgc','1')});
+ document.documentElement.classList.toggle('pphide',!!on)}
+"""
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    pg=b.new_page(viewport={'width':1920,'height':1080})
+    pg.goto(BASE+'/index.html');pg.wait_for_timeout(4000)
+    H=pg.evaluate("document.documentElement.scrollHeight")
+    y=0
+    while y<H:
+        pg.evaluate(f"window.scrollTo(0,{y})");pg.wait_for_timeout(450);y+=500
+    pg.wait_for_timeout(2500)
+
+    n_el=pg.evaluate("""()=>{const all=[...document.querySelectorAll('#hero,#sec-about,section,.pp-slide')];const keep=all.filter(e=>!all.some(o=>o!==e&&o.contains(e)));keep.forEach((e,i)=>e.setAttribute('data-pp',i));return keep.length}""")
+    SELS=[f'[data-pp="{i}"]' for i in range(n_el)]
+    pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')");pg.wait_for_timeout(1500)
+    slides=[];n=0
+    for si,sel in enumerate(SELS):
+        el=pg.locator(sel)
+        is_hero=pg.evaluate(f"document.querySelector('{sel}').id==='hero'")
+        nstates=pg.evaluate(f"""(()=>{{const s=document.querySelector('{sel}');const t=s.querySelector('#pgrid')?s.querySelectorAll('.ptabs button').length:0;if(t)return t;const a=s.querySelectorAll('.acc .ap').length;return a||1}})()""")
+        for k in range(nstates):
+            pg.evaluate("(on)=>document.documentElement.classList.remove('pphide')",0)
+            if is_hero:
+                pg.evaluate("window.scrollTo(0,0)")
+            else:
+                el.scroll_into_view_if_needed()
+            pg.wait_for_timeout(500)
+            if nstates>1:
+                pg.evaluate(f"""(()=>{{const s=document.querySelector('{sel}');const t=s.querySelector('#pgrid')?s.querySelectorAll('.ptabs button'):[];if(t.length){{t[{k}].click()}}else{{s.querySelectorAll('.acc .ap')[{k}].click()}}}})()""")
+                pg.mouse.move(5,5);pg.wait_for_timeout(2600)
+                pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')");pg.wait_for_timeout(600)
+            d=pg.evaluate(JS_EXTRACT,sel)
+            pg.evaluate(JS_HIDE,True);pg.wait_for_timeout(300)
+            if is_hero:
+                png=pg.screenshot(clip={'x':0,'y':0,'width':1920,'height':1080})
+            else:
+                png=el.screenshot()
+            pg.evaluate(JS_HIDE,False)
+            im=Image.open(io.BytesIO(png)).convert('RGB')
+            H=im.height;texts=d['texts'];boxes=d['boxes']
+            def ok_text(c):return not any(t['y']<c<t['y']+t['h'] for t in texts)
+            def ok_box(c):return not any(a<c<b2 for a,b2 in boxes)
+            start=0;bands=[]
+            while start<H:
+                if H-start<=1300:end=H
+                else:
+                    end=None
+                    for c in range(start+1080,start+500,-4):
+                        if ok_text(c) and ok_box(c):end=c;break
+                    if end is None:
+                        for c in range(start+1080,start+500,-4):
+                            if ok_text(c):end=c;break
+                    if end is None:end=start+1080
+                bands.append((start,end));start=end
+            for (a,b2) in bands:
+                n+=1;fn=f'{OUT}/s{n:02d}.jpg';crop=im.crop((0,a,im.width,b2));crop.save(fn,quality=90)
+                bg='%02X%02X%02X'%crop.getpixel((3,3))
+                tx=[dict(t,y=t['y']-a) for t in texts if a<=t['y']+t['h']/2<b2]
+                cards=[dict(x=c['x'],y=c['y']-a,w=c['w'],h=c['h'],doc=c['src']) for c in d['docs'] if a<=c['y']+c['h']/2<b2]
+                slides.append({'img':fn,'h':b2-a,'bg':bg,'texts':tx,'sel':sel,'cards':cards})
+        if nstates>=1 and d['docs']:
+            seen=set()
+            for c in d['docs']:
+                if c['src'] in seen:continue
+                seen.add(c['src'])
+                try:
+                    di=Image.open(c['src']).convert('RGB');di.thumbnail((1800,1800));dn=f'{OUT}/doc_{len(seen):02d}.jpg';di.save(dn,quality=88)
+                    slides.append({'doc':True,'key':c['src'],'title':c['t'],'img':dn,'w':di.width,'h':di.height,'back':sel})
+                except Exception as ex:print('doc fail',c['src'],ex)
+    json.dump(slides,open(OUT+'/slides.json','w'),ensure_ascii=False)
+    print(len(slides),[(s.get('sel'),s['h'],len(s.get('texts',[]))) for s in slides])
+    b.close()
