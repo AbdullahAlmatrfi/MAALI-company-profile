@@ -741,7 +741,7 @@ if(hasGS&&!calm){
   if(!calm)gsap.from('#nav',{y:-90,duration:1.1,delay:.3,ease:'back.out(1.4)'});
   document.querySelectorAll('[data-go]').forEach(function(a){var id=a.getAttribute('data-go');if(!a.closest('#menu')||id==='hero')return;ScrollTrigger.create({trigger:'#'+id,start:'top 55%',end:'bottom 55%',onToggle:function(s){a.classList.toggle('on',s.isActive)}})});
 
-  document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.getAttribute('data-n'),o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:function(){el.textContent=Math.round(o.v)}})}})});
+  document.querySelectorAll('[data-n]').forEach(function(el){var n=+el.getAttribute('data-n'),o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){gsap.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:function(){var r=Math.round(o.v);if(r!==el._v){el._v=r;el.textContent=r}}})}})});
 
   if(window.SplitType){
     document.querySelectorAll('h2').forEach(function(h){
@@ -812,6 +812,7 @@ if(hasGS&&!calm){
 (function(){
   var ps=[].slice.call(document.querySelectorAll('#sec-services .ap'));
   if(!ps.length)return;
+  (function(){var imgs=[].slice.call(document.querySelectorAll('#sec-services .ap img')),d=0;function warm(){if(d)return;d=1;imgs.forEach(function(im){im.loading='eager';im.decoding='async';if(im.decode)im.decode().catch(function(){})})}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){warm();io.disconnect()}},{rootMargin:'1500px 0px'});io.observe(document.getElementById('sec-services'))}else warm()})();
   function on(p){ps.forEach(function(x){x.classList.toggle('on',x===p)})}
   {
     var hi=0;if((navigator.hardwareConcurrency||8)<=4)document.documentElement.classList.add('low');ps.forEach(function(p){p.addEventListener('mouseenter',function(){clearTimeout(hi);hi=setTimeout(function(){on(p)},110)});p.addEventListener('mouseleave',function(){clearTimeout(hi)});p.addEventListener('click',function(){clearTimeout(hi);on(p)})});
