@@ -69,8 +69,11 @@ html[data-theme=light] #sec-works,html[data-theme=light] #sec-trust{box-shadow:n
 </style>
 <script>try{var t=localStorage.getItem("maale-theme");if(t==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
 <style>#gl,#glow{transition:opacity .9s ease}html:not(.glr) #gl,html:not(.glr) #glow{opacity:0}</style>
+<style>#pre{position:fixed;inset:0;z-index:2147483000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}html.pre-done #pre{opacity:0;visibility:hidden;pointer-events:none}#pre .pi{display:flex;flex-direction:column;align-items:center;gap:26px}#pre img{height:96px;width:auto;animation:prp 1.6s ease-in-out infinite}#pre .pb{width:150px;height:2px;background:rgba(212,169,60,.18);overflow:hidden;border-radius:2px}#pre .pb i{display:block;width:40%;height:100%;background:#D4A93C;animation:prb 1.2s ease-in-out infinite}html[data-theme=light] #pre .pb i{background:#2B2823}@keyframes prb{0%{transform:translateX(-120%)}100%{transform:translateX(380%)}}@keyframes prp{0%,100%{opacity:.75}50%{opacity:1}}@media(prefers-reduced-motion:reduce){#pre img,#pre .pb i{animation:none}}</style><noscript><style>#pre{display:none}</style></noscript>
 </head>
 <body>
+<div id="pre" aria-hidden="true"><div class="pi"><img src="img/symbol-light.png" alt="" width="60" height="98"><div class="pb"><i></i></div></div></div>
+<script>(function(){var d=document.documentElement,t=Date.now(),ld=0,fin=0;function done(){if(fin)return;fin=1;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('pre-done');setTimeout(function(){var e=document.getElementById('pre');if(e)e.remove()},900)})})}(function c(){if(fin)return;var n=Date.now();if(!ld&&document.readyState==='complete')ld=n;if((ld&&(d.classList.contains('glr')||n-ld>1800))||n-t>6000)done();else setTimeout(c,50)})()})()</script>
 
 <style>
 #nav{--dk:#1b140b;position:fixed;top:0;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 64px);z-index:100;height:68px;padding:8px 12px 10px;border-radius:0 0 26px 26px;background:var(--dk);border:1px solid rgba(212,169,60,.22);border-top:0;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
@@ -512,12 +515,13 @@ html[data-theme=light] .ptabs button.on{color:#F8F2E4}
 </div></section>
 <footer style="padding:30px 0 26px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)"><div class="fdl"><span>حمّل الملف التعريفي:</span><a id="ppBtn" href="Maale-Company-Profile.pptx" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PowerPoint</a><a id="pdfBtn" href="Maale-Company-Profile.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PDF</a></div>شركة معالي للاستشارات الهندسية · نسخة معاينة</footer>
 
-<script src="vendor/three.min.js"></script>
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="vendor/split-type.min.js"></script>
-<script>
+<script>(function(){var q=[],n=0,done=0;window.__ready=function(f){q.push(f);if(done)run()};function ok(){return document.readyState!=='loading'&&window.THREE&&window.gsap&&window.ScrollTrigger&&window.Lenis&&window.SplitType}function run(){while(q.length){try{q.shift()()}catch(e){console.error(e)}}}(function t(){if(ok()||n++>600){done=1;run()}else setTimeout(t,20)})()})()</script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="vendor/split-type.min.js"></script>
+<script>__ready(function(){
 (function(){
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -664,7 +668,7 @@ try{
   var _lp=-1,_pk=0,_sk=0;['pointermove','pointerdown'].forEach(function(ev){hero.addEventListener(ev,function(){_pk=performance.now()+1500},{passive:true})});window.addEventListener('resize',function(){_pk=performance.now()+600},{passive:true});
   function draw(time){
     if(!visible)return;
-    if(t0===null)t0=time;
+    if(t0===null||!document.documentElement.classList.contains('pre-done'))t0=time;
     if(!calm&&time-t0>3400&&Math.abs(S.p-_lp)<.0004&&time>_pk&&(++_sk%3)){return}
     _lp=S.p;
     var dt=lastT?time-lastT:16;lastT=time;ema+=(dt-ema)*.06;
@@ -837,8 +841,8 @@ if(hasGS&&!calm){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target)}})},{threshold:.2});gs.forEach(function(g){io.observe(g)})})();
 })();
 })();
-</script>
-<script>
+});</script>
+<script>__ready(function(){
 (function(){var b=document.getElementById('thm');if(!b)return;var m=document.querySelector('meta[name=theme-color]');
 function set(l){if(l)document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');if(m)m.setAttribute('content',l?'#F8F2E4':'#110C07');try{localStorage.setItem('maale-theme',l?'light':'dark')}catch(e){}if(window.__heroTheme)window.__heroTheme(!!l)}
 if(document.documentElement.getAttribute('data-theme')==='light'&&m)m.setAttribute('content','#F8F2E4');
@@ -857,8 +861,8 @@ b.addEventListener('click',function(){set(document.documentElement.getAttribute(
   pl.addEventListener('click',function(e){if(e.target===pl)close()});
   document.addEventListener('keydown',function(e){if(!pl.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur+1);if(e.key==='ArrowRight')open(cur-1)});
 })();
-</script>
-<script>
+});</script>
+<script>__ready(function(){
 (function(){var lb=document.getElementById('dlb');if(!lb)return;var im=lb.querySelector('img'),cp=lb.querySelector('.cp'),L=[].slice.call(document.querySelectorAll('.cd[data-doc]')),i=0;
 function show(n){i=(n+L.length)%L.length;var d=L[i];im.src=d.getAttribute('data-doc');im.alt=d.getAttribute('data-t');cp.innerHTML=d.getAttribute('data-t')+'<small>'+(i+1)+' / '+L.length+'</small>'}
 function open(n){show(n);lb.classList.add('on');document.body.style.overflow='hidden'}
@@ -867,7 +871,7 @@ L.forEach(function(d,k){d.addEventListener('click',function(){open(k)});d.addEve
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=function(){show(i+1)};lb.querySelector('.nx').onclick=function(){show(i-1)};
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('dw'))close()});
 document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)});})();
-</script>
+});</script>
 <style>
 #zp{position:fixed;z-index:400;display:none;pointer-events:none;border-radius:18px;border:2px solid #D6B160;background-color:#fff;background-repeat:no-repeat;box-shadow:0 24px 70px rgba(0,0,0,.65);opacity:0;transform:scale(.96);transition:opacity .12s,transform .12s}
 #zp.on{display:block}
@@ -878,7 +882,7 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))
 #lb img.zm,#plb img.zm,#dlb img.zm{cursor:crosshair}
 </style>
 <div id="zl" aria-hidden="true"></div><div id="zp" aria-hidden="true"><i></i></div>
-<script>
+<script>__ready(function(){
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
 var zp=document.getElementById('zp'),zl=document.getElementById('zl'),tag=zp.firstChild,Z=3,img=null,cur=null,tx=.5,ty=.5,px=.5,py=.5,a=0,wa=0,raf=0,tm=0,PW=0,PH=0,hide=0;
 function fx(v){return Math.min(1,Math.max(0,v))}
@@ -914,9 +918,9 @@ el.addEventListener('load',function(){cur=null;wa=0;zp.classList.remove('on');zl
 ['#lb','#plb','#dlb'].forEach(bind);
 document.addEventListener('keydown',function(){wa=0;zp.classList.remove('on');zl.classList.remove('on')});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button')){wa=0;zp.classList.remove('on');zl.classList.remove('on')}},true)})();
-</script>
-<script>
+});</script>
+<script>__ready(function(){
 (function(){document.querySelectorAll('.stat').forEach(function(el){var t;el.addEventListener('touchstart',function(){el.classList.add('hot')},{passive:true});['touchend','touchcancel'].forEach(function(n){el.addEventListener(n,function(){el.classList.remove('hot')})})})})();
-</script>
+});</script>
 </body>
 </html>
