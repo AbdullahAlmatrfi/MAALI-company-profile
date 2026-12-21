@@ -68,6 +68,8 @@ html[data-theme=light] .stat b{filter:none}
 html[data-theme=light] #sec-works,html[data-theme=light] #sec-trust{box-shadow:none}
 </style>
 <script>try{if(matchMedia("(max-width:760px)").matches)document.documentElement.classList.add("lite")}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("maale-swap")){document.documentElement.classList.add("swap")}}catch(e){}</script>
+<style>html{transition:opacity .4s ease}html.swap{opacity:0}html.swap #pre{display:none!important}html.out{opacity:0}</style>
 <script>try{var t=localStorage.getItem("maale-theme");if(t!=="dark"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}</script>
 <style>#gl,#glow{transition:opacity .9s ease}html:not(.glr) #gl,html:not(.glr) #glow{opacity:0}</style>
 <style>#pre{position:fixed;inset:0;z-index:2147483000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}html.pre-done #pre{opacity:0;visibility:hidden;pointer-events:none}#pre .pi{display:flex;flex-direction:column;align-items:center;gap:26px}#pre img{height:96px;width:auto;animation:prp 1.6s ease-in-out infinite}#pre .pb{width:150px;height:2px;background:rgba(212,169,60,.18);overflow:hidden;border-radius:2px}#pre .pb i{display:block;width:40%;height:100%;background:#D4A93C;animation:prb 1.2s ease-in-out infinite}html[data-theme=light] #pre .pb i{background:#2B2823}@keyframes prb{0%{transform:translateX(-120%)}100%{transform:translateX(380%)}}@keyframes prp{0%,100%{opacity:.75}50%{opacity:1}}@media(prefers-reduced-motion:reduce){#pre img,#pre .pb i{animation:none}}</style><noscript><style>#pre{display:none}</style></noscript>
@@ -1127,5 +1129,14 @@ cards.forEach(function(c){c.addEventListener('click',function(){if(!open){open=t
 all.addEventListener('click',function(){var o=sec.classList.toggle('all');all.textContent=o?'إخفاء كل الأعمال':'عرض كل الأعمال ('+ws.length+')'});
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(lay,120)});lay();
 });</script>
+<script>(function(){
+var mq=matchMedia("(max-width:760px)"),was=mq.matches,t,de=document.documentElement;
+function cur(){var l=document.querySelectorAll("#hero,[id^=sec-]"),best=null;for(var i=0;i<l.length;i++){var r=l[i].getBoundingClientRect();if(r.bottom>120){best=l[i].id;break}}return best}
+function swap(){var id=cur();try{sessionStorage.setItem("maale-swap",id||"hero")}catch(e){}de.classList.add("out");setTimeout(function(){location.reload()},420)}
+(mq.addEventListener?mq.addEventListener.bind(mq,"change"):mq.addListener.bind(mq))(function(){clearTimeout(t);if(mq.matches===was)return;t=setTimeout(function(){if(mq.matches!==was)swap()},350)});
+if(de.classList.contains("swap")){var id;try{id=sessionStorage.getItem("maale-swap");sessionStorage.removeItem("maale-swap")}catch(e){}
+function go(){var el=id&&document.getElementById(id);if(el&&id!=="hero"){var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y)}setTimeout(function(){de.classList.remove("swap")},120)}
+if(document.readyState==="complete")setTimeout(go,500);else window.addEventListener("load",function(){setTimeout(go,500)});setTimeout(function(){de.classList.remove("swap")},4000)}
+})();</script>
 </body>
 </html>
