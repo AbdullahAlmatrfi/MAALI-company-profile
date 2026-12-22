@@ -23,7 +23,7 @@ JS_EXTRACT=r"""
   let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;const runs=[];
   sps.forEach(sp=>{const rs=sp.getClientRects();for(const r of rs){if(r.width<1)continue;x1=Math.min(x1,r.left);y1=Math.min(y1,r.top);x2=Math.max(x2,r.right);y2=Math.max(y2,r.bottom)}
    const pe=sp.parentElement,cs=getComputedStyle(pe);let col=rgb(cs.color);
-   let e=pe;while(!col&&e&&e!==sec){const c2=getComputedStyle(e);if(c2.backgroundClip==='text'||c2.webkitBackgroundClip==='text'){col='D4A93C';break}e=e.parentElement}
+   let e=pe;while(!col&&e&&e!==sec){const c2=getComputedStyle(e);if(c2.backgroundClip==='text'||c2.webkitBackgroundClip==='text'){col=(document.documentElement.dataset.theme==='light'&&e.closest('.stat'))?'2B2823':'D4A93C';break}e=e.parentElement}
    if(!col)col='D4A93C';
    const rr=[...sp.getClientRects()].filter(r=>r.width>1)[0]||{left:0,right:0,top:0};runs.push({L:rr.left,R:rr.right,T:rr.top,ib:getComputedStyle(pe).display.includes('inline-block'),t:sp.textContent.replace(/\s+/g,' '),c:col,b:parseInt(cs.fontWeight)>=600,fs:parseFloat(cs.fontSize)})});
   if(x2<0)return;
@@ -40,7 +40,7 @@ JS_EXTRACT=r"""
 }
 """
 JS_HIDE=r"""
-(on)=>{let st=document.getElementById('pph');if(!st){st=document.createElement('style');st.id='pph';st.textContent='html.pphide .tx{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}html.pphide [data-bgc]{background:none!important}html.pphide #nav,html.pphide .dots,html.pphide .hud,html.pphide #ihint,html.pphide #tip,html.pphide #prog,html.pphide [class*=cursor],html.pphide #cursor{display:none!important}';document.head.appendChild(st)}
+(on)=>{let st=document.getElementById('pph');if(!st){st=document.createElement('style');st.id='pph';st.textContent='html.pphide .tx{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}html.pphide [data-bgc]{background:none!important}html.pphide .stat b{background:none!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important}html.pphide #nav,html.pphide .dots,html.pphide .hud,html.pphide #ihint,html.pphide #tip,html.pphide #prog,html.pphide [class*=cursor],html.pphide #cursor{display:none!important}';document.head.appendChild(st)}
  document.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e);if(c.backgroundClip==='text'||c.webkitBackgroundClip==='text')e.setAttribute('data-bgc','1')});
  document.documentElement.classList.toggle('pphide',!!on)}
 """
@@ -98,10 +98,16 @@ with sync_playwright() as p:
                 bands.append((start,end));start=end
             for (a,b2) in bands:
                 n+=1;fn=f'{OUT}/s{n:02d}.jpg';crop=im.crop((0,a,im.width,b2));crop.save(fn,quality=90)
-                bg='%02X%02X%02X'%crop.getpixel((3,3))
+                cw,ch=crop.size;pts=[crop.getpixel((x,int(ch*k/40))) for x in (3,cw-4) for k in range(1,40)];pts=[tuple(sorted(p[i] for p in pts)[len(pts)//2] for i in range(3)) for _ in (0,)][0];bg='%02X%02X%02X'%pts
                 tx=[dict(t,y=t['y']-a) for t in texts if a<=t['y']+t['h']/2<b2]
                 cards=[dict(x=c['x'],y=c['y']-a,w=c['w'],h=c['h'],doc=c['src']) for c in d['docs'] if a<=c['y']+c['h']/2<b2]
-                slides.append({'img':fn,'h':b2-a,'bg':bg,'texts':tx,'sel':sel,'cards':cards})
+                import numpy as np
+                arr=np.asarray(crop.resize((cw//4,max(1,ch//4))).convert('RGB')).astype(int);dif=(abs(arr-np.array(pts))).max(axis=2)>14
+                ys=np.where(dif.any(axis=1))[0];xs=np.where(dif.any(axis=0))[0]
+                if len(ys) and len(xs):cb=[int(xs[0])*4,int(ys[0])*4,int(xs[-1]+1)*4,int(ys[-1]+1)*4]
+                else:cb=[0,0,cw,ch]
+                for t in tx:cb=[min(cb[0],t['x']),min(cb[1],t['y']),max(cb[2],t['x']+t['w']),max(cb[3],t['y']+t['h'])]
+                slides.append({'img':fn,'h':b2-a,'bg':bg,'texts':tx,'sel':sel,'cards':cards,'cb':cb})
         if nstates>=1 and d['docs']:
             seen=set()
             for c in d['docs']:

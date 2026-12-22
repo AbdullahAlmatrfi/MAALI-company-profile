@@ -427,6 +427,30 @@ html[data-theme=light] .stat b{background:linear-gradient(105deg,transparent 0,t
 @media(prefers-reduced-motion:reduce){.stat:hover b,.stat.hot b{animation:none}}
 </style>
 <style>.fdl{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}.fdl span{color:var(--mute);font-size:15px}.fdl a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid rgba(212,169,60,.5);border-radius:999px;color:var(--gold2,#F0D78C);font-weight:700;font-size:15px;text-decoration:none;transition:background .25s,color .25s,border-color .25s}.fdl a:hover{background:#D4A93C;color:#1a130a;border-color:#D4A93C}.fdl svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}html[data-theme=light] .fdl a{color:#7A5A0E;border-color:rgba(122,90,14,.5)}html[data-theme=light] .fdl a:hover{background:#B8860B;color:#fff}
+.ppw{display:grid;grid-template-columns:0fr;margin:-10px 0 -10px -28px;visibility:hidden;transition:grid-template-columns 1s cubic-bezier(.22,1,.36,1),margin 1s cubic-bezier(.22,1,.36,1),visibility 0s 1s}
+.ppi{overflow:hidden;min-width:0;padding:10px 8px}
+.ppi a{white-space:nowrap;opacity:0;transform:rotate(-22deg) scale(.25);transform-origin:50% 50%;transition:opacity .22s ease-in,transform .32s cubic-bezier(.5,0,.75,0)}
+html.pp .ppw{grid-template-columns:1fr;margin:-10px -8px;visibility:visible;transition:grid-template-columns 1s cubic-bezier(.22,1,.36,1),margin 1s cubic-bezier(.22,1,.36,1),visibility 0s}
+html.pp .ppi a{opacity:1;transform:none;transition:opacity .26s ease-out .45s,transform .62s cubic-bezier(.34,1.56,.64,1) .45s}
+@media(prefers-reduced-motion:reduce){.ppw,.ppi a,html.pp .ppw,html.pp .ppi a{transition:none}}
+@media(max-width:760px){.ppw{flex:0 0 0}html.pp .ppw{flex:1 1 0;min-width:0;margin-inline:0}.ppi a{width:100%;justify-content:center;box-sizing:border-box}}
+.fdl{position:relative;transition:margin-bottom 1s cubic-bezier(.22,1,.36,1)}
+.fdl>:not(.fwv){position:relative;z-index:1}
+.fwv{position:absolute;left:0;right:0;top:100%;margin-top:6px;height:46px;z-index:0;pointer-events:none}
+.fwv svg{display:block;width:100%;height:100%;overflow:visible;clip-path:inset(-10px 100% -10px 0);transition:clip-path .45s cubic-bezier(.5,0,.75,0)}
+.fwa{fill:rgba(212,169,60,.16);stroke:none}.fwl{fill:none;stroke:#D4A93C;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+html[data-theme=light] .fwa{fill:rgba(184,134,11,.14)}html[data-theme=light] .fwl{stroke:#B8860B}
+.fwd{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#D4A93C;box-shadow:0 0 0 4px rgba(212,169,60,.22);opacity:0;transform:rotate(-22deg) scale(.25);transition:opacity .2s ease-in,transform .3s cubic-bezier(.5,0,.75,0)}
+.fwd::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #D4A93C;opacity:0}
+html[data-theme=light] .fwd{background:#B8860B}html[data-theme=light] .fwd::after{border-color:#B8860B}
+html.pp .fdl{margin-bottom:64px}
+html.pp .fwv svg{clip-path:inset(-10px 0 -10px 0);transition:clip-path 1.15s cubic-bezier(.65,0,.35,1) .1s}
+html.pp .fwd.on{opacity:1;transform:none;transition:opacity .2s ease-out,transform .62s cubic-bezier(.34,1.56,.64,1)}
+html.pp .fwd.on::after{animation:fwp .95s ease-out .15s 1 both}
+@keyframes fwp{0%{transform:scale(1);opacity:.75}100%{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fwv svg,.fdl,.fwd,html.pp .fwv svg,html.pp .fwd.on{transition:none}html.pp .fwd.on::after{animation:none}}
+@media(max-width:760px){.fwv{display:none}html.pp .fdl{margin-bottom:18px}}
+
 @media(hover:none){.fdl a:hover{background:transparent;color:var(--gold2,#F0D78C);border-color:rgba(212,169,60,.5)}html[data-theme=light] .fdl a:hover{background:transparent;color:#7A5A0E;border-color:rgba(122,90,14,.5)}.fdl a:active{transform:scale(.97)}}
 @media(max-width:760px){.fdl{gap:12px 10px;max-width:340px;margin:0 auto 20px}.fdl span{flex:0 0 100%;text-align:center}.fdl a{flex:1 1 0;min-width:0;justify-content:center;padding:11px 8px}}</style>
 <section id="stats"><div class="wrap stats">
@@ -713,10 +737,10 @@ html[data-theme=light] .ptabs button.on{color:#F8F2E4}
   </div>
   <div class="dlq" id="dlq"><a class="dlb" id="dlb" href="Maale-Profile-Summary.pdf" download style="text-decoration:none;white-space:nowrap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg><span>الملف التعريفي</span><small style="opacity:.7;font-weight:500">PDF · صفحتان</small></a></div>
   <div class="cinfo">
-    <p><small>الهاتف</small><span dir="ltr">0125398422</span></p>
+    <p><small>الهاتف</small><span dir="ltr">0125398422</span><span aria-hidden="true" style="opacity:.4;margin:0 14px">|</span><span dir="ltr">055555555</span></p>
   </div>
 </div></section>
-<footer style="padding:30px 0 26px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)"><div class="fdl"><span>حمّل الملف التعريفي:</span><a id="ppBtn" href="Maale-Company-Profile.pptx" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PowerPoint</a><a id="pdfBtn" href="Maale-Company-Profile.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PDF</a></div>شركة معالي للاستشارات الهندسية · نسخة معاينة</footer>
+<footer style="padding:30px 0 26px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)"><div class="fdl"><span>حمّل الملف التعريفي:</span><div class="ppw" id="ppW"><div class="ppi"><a id="ppBtn" href="Maale-Company-Profile.pptx" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PowerPoint</a></div></div><a id="pdfBtn" href="Maale-Company-Profile.pdf" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>PDF</a><div class="fwv" id="fwV" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path id="fwA" class="fwa" d="M0 60 L0 38 C60 38 90 30 140 34 C190 38 215 22 270 24 C330 26 350 44 410 40 C470 36 490 16 550 18 C610 20 640 42 700 38 C760 34 790 26 850 30 C910 34 950 24 1000 26 L1000 60 Z"/><path class="fwl" d="M0 38 C60 38 90 30 140 34 C190 38 215 22 270 24 C330 26 350 44 410 40 C470 36 490 16 550 18 C610 20 640 42 700 38 C760 34 790 26 850 30 C910 34 950 24 1000 26"/></svg><i class="fwd" id="fwD"></i></div></div>شركة معالي للاستشارات الهندسية · نسخة معاينة</footer>
 
 <script>(function(){var q=[],n=0,done=0;window.__ready=function(f){q.push(f);if(done)run()};function ok(){return document.readyState!=='loading'&&window.gsap&&window.ScrollTrigger&&(document.documentElement.classList.contains('lite')||(window.THREE&&window.Lenis&&window.SplitType))}function run(){while(q.length){try{q.shift()()}catch(e){console.error(e)}}}(function t(){if(ok()||n++>600){done=1;run()}else setTimeout(t,20)})()})()</script>
 <script>if(!document.documentElement.classList.contains("lite")){["three.min.js","lenis.min.js","split-type.min.js"].forEach(function(f){var e=document.createElement("script");e.src="vendor/"+f;document.head.appendChild(e)})}</script>
@@ -1152,7 +1176,9 @@ el.addEventListener('mouseleave',stop);
 el.addEventListener('wheel',function(e){if(img!==el||wa===0)return;e.preventDefault();Z=Math.min(6,Math.max(1.5,Z+(e.deltaY<0?.4:-.4)));
 flash();document.querySelectorAll('.zhint').forEach(function(h){h.classList.add('gone')});paint()},{passive:false});
 el.addEventListener('load',function(){cur=null;wa=0;zp.classList.remove('on');zl.classList.remove('on')})}
+['#lb','#plb','#dlb'].forEach(function(q){var n=document.querySelector(q);if(n)n.setAttribute('data-lenis-prevent','')});
 ['#lb','#plb','#dlb'].forEach(bind);
+window.addEventListener('wheel',function(e){if(e.ctrlKey)return;if(document.querySelector('#lb.on,#plb.on,#dlb.on'))e.preventDefault()},{capture:true,passive:false});
 document.addEventListener('keydown',function(){wa=0;zp.classList.remove('on');zl.classList.remove('on')});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button')){wa=0;zp.classList.remove('on');zl.classList.remove('on')}},true)})();
 });</script>
@@ -1202,5 +1228,14 @@ if(de.classList.contains("swap")){var id;try{id=sessionStorage.getItem("maale-sw
 function go(){var el=id&&document.getElementById(id);if(el&&id!=="hero"){var y=el.getBoundingClientRect().top+window.pageYOffset-70;window.scrollTo(0,y)}setTimeout(function(){de.classList.remove("swap")},120)}
 if(document.readyState==="complete")setTimeout(go,500);else window.addEventListener("load",function(){setTimeout(go,500)});setTimeout(function(){de.classList.remove("swap")},4000)}
 })();</script>
+<script>/* PowerPoint download is collapsed. Ctrl+Shift+Alt+P (Mac: Control+Option+Shift+P) opens or closes it smoothly. Uses the physical P key, so it works with any keyboard language. */
+document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.shiftKey&&e.altKey&&!e.metaKey&&e.code==='KeyP'){e.preventDefault();var on=document.documentElement.classList.toggle('pp');var w=document.getElementById('ppW');if(w)w.setAttribute('aria-hidden',on?'false':'true');if(on){var f=document.querySelector('footer');if(f)f.scrollIntoView({behavior:'smooth',block:'end'})}}});
+</script>
+<script>(function(){var R=document.documentElement,f=document.querySelector('.fdl'),v=document.getElementById('fwV'),d=document.getElementById('fwD'),A=document.getElementById('fwA'),b=document.getElementById('ppBtn'),t=0;if(!f||!v||!d||!A||!b)return;
+function place(){var fr=f.getBoundingClientRect(),br=b.getBoundingClientRect();if(!fr.width)return;var x=(br.left+br.width/2-fr.left)/fr.width*1000;x=Math.max(2,Math.min(998,x));
+ var L=A.getTotalLength(),bd=1e9,by=30;for(var s=0;s<=L;s+=L/500){var pt=A.getPointAtLength(s);if(pt.y<59&&Math.abs(pt.x-x)<bd){bd=Math.abs(pt.x-x);by=pt.y}}
+ d.style.left=(x/10)+'%';d.style.top=(by/60*v.getBoundingClientRect().height)+'px'}
+new MutationObserver(function(){clearTimeout(t);if(R.classList.contains('pp')){t=setTimeout(function(){place();d.classList.add('on')},1050)}else{d.classList.remove('on')}}).observe(R,{attributes:true,attributeFilter:['class']});
+window.addEventListener('resize',function(){if(R.classList.contains('pp'))place()})})();</script>
 </body>
 </html>
