@@ -28,9 +28,10 @@ JS_EXTRACT=r"""
    const rr=[...sp.getClientRects()].filter(r=>r.width>1)[0]||{left:0,right:0,top:0};runs.push({L:rr.left,R:rr.right,T:rr.top,ib:getComputedStyle(pe).display.includes('inline-block'),t:sp.textContent.replace(/\s+/g,' '),c:col,b:parseInt(cs.fontWeight)>=600,fs:parseFloat(cs.fontSize)})});
   if(x2<0)return;
   const fs0=parseFloat(getComputedStyle(b).fontSize);if((y2-y1)<0.6*fs0){const br=b.getBoundingClientRect();y1=br.top;y2=br.bottom}
-  if((x2-x1)<fs0*1.2&&runs.map(r=>r.t).join('').trim().length>3)return;
+  const vert=b.classList.contains('apv')&&getComputedStyle(b).writingMode.startsWith('vertical');
+  if(!vert&&(x2-x1)<fs0*1.2&&runs.map(r=>r.t).join('').trim().length>3)return;
   const bs=getComputedStyle(b);const fs=parseFloat(bs.fontSize);let lh=parseFloat(bs.lineHeight);if(isNaN(lh))lh=fs*1.4;
-  res.push({x:x1-sr.left,y:y1-sr.top,w:x2-x1,h:y2-y1,runs,align:bs.textAlign,dir:bs.direction,fs:runs[0].fs,lh,
+  res.push({x:x1-sr.left,y:y1-sr.top,w:x2-x1,h:y2-y1,runs,align:bs.textAlign,dir:bs.direction,fs:runs[0].fs,lh,vert,card:!!b.closest('.cd'),
    disp:bs.display});
  });
  const boxes=[];sec.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>90&&r.height<620&&r.width>140&&r.width<sr.width*.99)boxes.push([r.top-sr.top,r.bottom-sr.top])});
