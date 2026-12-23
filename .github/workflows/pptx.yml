@@ -5,6 +5,8 @@ on:
     paths-ignore:
       - 'Maale-Company-Profile.pptx'
       - 'Maale-Company-Profile.pdf'
+      - 'Maale-Company-Profile-Dark.pptx'
+      - 'Maale-Company-Profile-Dark.pdf'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,12 +30,16 @@ jobs:
         run: |
           python -m http.server 8899 >/dev/null 2>&1 &
           sleep 2
-          python tools/pptx/capture.py
-          node tools/pptx/build.js Maale-Company-Profile.pptx
-          soffice --headless --convert-to pdf Maale-Company-Profile.pptx
+          OPT='pdf:impress_pdf_Export:{"UseLosslessCompression":{"type":"boolean","value":"true"},"ReduceImageResolution":{"type":"boolean","value":"false"}}'
+          for t in light dark; do
+            n=Maale-Company-Profile; [ $t = dark ] && n=$n-Dark
+            PP_THEME=$t PP_OUT=/tmp/pp-$t python tools/pptx/capture.py
+            PP_THEME=$t PP_OUT=/tmp/pp-$t node tools/pptx/build.js $n.pptx
+            soffice --headless --convert-to "$OPT" $n.pptx
+          done
       - name: Commit if changed
         run: |
           git config user.name "pptx-bot"
           git config user.email "pptx-bot@users.noreply.github.com"
-          git add Maale-Company-Profile.pptx Maale-Company-Profile.pdf
+          git add Maale-Company-Profile*.pptx Maale-Company-Profile*.pdf
           git diff --cached --quiet || (git commit -m "Update PowerPoint and PDF from site [skip ci]" && git push)

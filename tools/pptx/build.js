@@ -3,6 +3,7 @@ const WORK=process.env.PP_OUT||'/tmp/pp-work';const OUTF=process.argv[2]||'Maale
 const slides=JSON.parse(fs.readFileSync(WORK+'/slides.json','utf8')).filter(s=>s.doc||!(s.texts.length===0&&s.h<300));
 const pres=new pptxgen();pres.layout='LAYOUT_WIDE';pres.rtlMode=true;pres.title='معالي للاستشارات الهندسية';pres.author='معالي';
 const PX=144; // 1920px = 13.333in
+const DARK=process.env.PP_THEME==='dark',BG=DARK?'0E0B06':'FFFFFF';
 const idx={};slides.forEach((s,i)=>{if(s.doc)idx[s.key]=i+2});
 const trustIdx=slides.findIndex(s=>s.cards&&s.cards.length)+2;
 const HF='El Messiri',BF='IBM Plex Sans Arabic';
@@ -23,11 +24,11 @@ function frame(sl,n,N,dark){
   line(3.9,7.04,0.8,0.008,g,'frame-orn-l');line(8.63,7.04,0.8,0.008,g,'frame-orn-r');
 }
 // opening page: logo and company name only
-pres.addSlide().addImage({path:require('path').resolve(__dirname,'cover.jpg'),x:0,y:0,w:13.333,h:7.5,altText:'شركة معالي للاستشارات الهندسية'});
+pres.addSlide().addImage({path:WORK+'/cover.jpg',x:0,y:0,w:13.333,h:7.5,altText:'شركة معالي للاستشارات الهندسية'});
 slides.forEach((s,i)=>{
   if(s.doc){
-    const sl=pres.addSlide();sl.background={color:'FFFFFF'};frame(sl,i+1,slides.length,false);
-    sl.addText(s.title||'وثيقة',{x:0.6,y:1.4,w:12.1,h:0.55,fontFace:HF,fontSize:26,bold:true,color:'2B2112',align:'right',rtlMode:true,lang:'ar-SA',margin:0,isTextBox:true,valign:'middle'});
+    const sl=pres.addSlide();sl.background={color:BG};frame(sl,i+1,slides.length,DARK);
+    sl.addText(s.title||'وثيقة',{x:0.6,y:1.4,w:12.1,h:0.55,fontFace:HF,fontSize:26,bold:true,color:DARK?'F4ECDC':'2B2112',align:'right',rtlMode:true,lang:'ar-SA',margin:0,isTextBox:true,valign:'middle'});
     const aw=11.6,ah=4.6;const sc=Math.min(aw/s.w,ah/s.h);const w=s.w*sc,h=s.h*sc;
     sl.addShape(pres.ShapeType.rect,{x:(13.333-w)/2-0.04,y:2.05+(ah-h)/2-0.04,w:w+0.08,h:h+0.08,fill:{color:'FFFFFF'},line:{color:'D9CFB8',width:0.75},objectName:'doc-border'});
     sl.addImage({path:s.img,x:(13.333-w)/2,y:2.05+(ah-h)/2,w,h,altText:s.title||'وثيقة'});
@@ -35,7 +36,7 @@ slides.forEach((s,i)=>{
     return;
   }
 
-  const sl=pres.addSlide();sl.background={color:s.bg};
+  const sl=pres.addSlide();sl.background={color:BG};
   let sc=Math.min(1,1080/s.h)*FK;
   const cbOK=i>0&&s.cb;
   if(cbOK){sc=Math.min(sc,6.15*PX/(s.cb[3]-s.cb[1]),12.3*PX/(s.cb[2]-s.cb[0]))}
@@ -46,6 +47,6 @@ slides.forEach((s,i)=>{
   }else sl.addImage({path:s.img,x:offX,y:off,w:13.333*sc,h:hIn,altText:'تصميم القسم'});
   (s.cards||[]).forEach(c=>{const t=idx[c.doc];if(!t)return;sl.addShape(pres.ShapeType.rect,{x:c.x/PX*sc+offX,y:c.y/PX*sc+off,w:c.w/PX*sc,h:c.h/PX*sc,fill:{color:'FFFFFF',transparency:100},line:{color:'FFFFFF',transparency:100,width:0},hyperlink:{slide:t,tooltip:'عرض الوثيقة'}})});
 
-  frame(sl,i+1,slides.length,false);
+  frame(sl,i+1,slides.length,DARK);
 });
 pres.writeFile({fileName:OUTF}).then(()=>console.log('done',slides.length));
