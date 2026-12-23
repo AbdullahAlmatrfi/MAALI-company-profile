@@ -121,7 +121,10 @@ with sync_playwright() as p:
                 import numpy as np
                 px=np.array(crop);flat=np.array([int(BG[i:i+2],16) for i in (1,3,5)])
                 px[(abs(px.astype(int)-flat)).max(axis=2)<=3]=flat  # off-by-one tones would show as a box on the page
-                crop=Image.fromarray(px);crop.save(fn,quality=93,subsampling=0)
+                crop=Image.fromarray(px)
+                small=np.array(crop.resize((crop.width*2//3,crop.height*2//3),Image.LANCZOS))  # 2560px wide keeps the files light
+                small[(abs(small.astype(int)-flat)).max(axis=2)<=3]=flat
+                Image.fromarray(small).save(fn,quality=86,subsampling=0,optimize=True)
                 cw,ch=crop.size;pts=[crop.getpixel((x,int(ch*k/40))) for x in (3,cw-4) for k in range(1,40)];pts=[tuple(sorted(p[i] for p in pts)[len(pts)//2] for i in range(3)) for _ in (0,)][0];bg='%02X%02X%02X'%pts;cw,ch=cw//S,ch//S
                 tx=[dict(t,y=t['y']-a) for t in texts if a<=t['y']+t['h']/2<b2]
                 cards=[dict(x=c['x'],y=c['y']-a,w=c['w'],h=c['h'],doc=c['src']) for c in d['docs'] if a<=c['y']+c['h']/2<b2]
@@ -137,7 +140,7 @@ with sync_playwright() as p:
                 if c['src'] in seen:continue
                 seen.add(c['src'])
                 try:
-                    di=Image.open(c['src']).convert('RGB');di.thumbnail((1800,1800));dn=f'{OUT}/doc_{len(seen):02d}.jpg';di.save(dn,quality=88)
+                    di=Image.open(c['src']).convert('RGB');di.thumbnail((1400,1400));dn=f'{OUT}/doc_{len(seen):02d}.jpg';di.save(dn,quality=82,optimize=True)
                     slides.append({'doc':True,'key':c['src'],'title':c['t'],'img':dn,'w':di.width,'h':di.height,'back':sel})
                 except Exception as ex:print('doc fail',c['src'],ex)
     cover(b)
